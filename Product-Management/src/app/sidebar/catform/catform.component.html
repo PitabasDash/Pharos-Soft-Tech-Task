@@ -1,0 +1,83 @@
+<!-- Search + Add -->
+<div class="category-controls">
+  <div class="left-group">
+    <input
+      type="text"
+      placeholder="Search by Category Name"
+      [(ngModel)]="searchTerm"
+      class="search-input"
+    />
+    <button (click)="searchCategory()" class="btn btn-search">Search</button>
+    <button (click)="resetSearch()" class="btn btn-reset">Reset</button>
+  </div>
+  <button *ngIf="canAdd" class="btn btn-add" (click)="navigateToCategoryManage()">+ Add New</button>
+
+</div>
+
+
+<!-- Category Table -->
+<table class="category-table">
+  <thead>
+    <tr>
+      <th>Sl No</th> 
+      <th>Image</th>
+      <th>Category Name</th>
+      <th>Description</th>
+      <th>Sub-Categories</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let cat of paginatedCategories; let i = index">
+      <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td> 
+      <td>
+        <img
+          *ngIf="cat.image?.length"
+          [src]="cat.image[0]"
+          alt="Category Image"
+          class="cat-image"
+        />
+      </td>
+      <td>{{ cat.categoryName }}</td>
+      <td>{{ cat.shortDescription }}</td>
+      <td>{{ getSubCategoryNames(cat.subCategories) }}</td>
+      <td>
+        <span [ngClass]="cat.categoryStatus ? 'status-active' : 'status-inactive'">
+          {{ cat.categoryStatus ? 'Active' : 'Inactive' }}
+        </span>
+      </td>
+     <td>
+  <button *ngIf="canEdit" class="btn-edit" (click)="navigateToCategoryManage(cat._id)">Edit</button>
+  <button *ngIf="canDelete" class="btn-delete" (click)="openDeleteModal(cat._id)">Delete</button>
+</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- Pagination Controls -->
+<div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div *ngIf="showModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>Delete Category</h4>
+      <span class="cancel-icon" (click)="closeDeleteModal()">✕</span>
+    </div>
+    <hr class="hr mt-2 mb-3">
+    <div class="modal-body">
+      <p>Are you sure you want to delete this category?</p>
+    </div>
+    <hr class="hr mt-2 mb-3">
+    <div class="modal-footer custom-footer">
+      <button class="btn cancel-btn" (click)="closeDeleteModal()">No</button>
+      <button class="btn confirm-delete-btn" (click)="confirmDelete()">Yes</button>
+    </div>
+  </div>
+</div>

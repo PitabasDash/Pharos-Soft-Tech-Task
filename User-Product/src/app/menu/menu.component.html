@@ -1,0 +1,120 @@
+<div class="menu-tab-container">
+  <div class="modal-backdrop" *ngIf="isModalOpen"></div>
+
+  <div class="search-bar">
+    <input
+  type="text"
+  [(ngModel)]="searchTerm"
+  (input)="searchMenuItems()"
+  placeholder="Search products..."
+/>
+    <i class="search-icon">
+      <img class="search-img" src="search.png" alt="Search" />
+    </i>
+  </div>
+
+  <div class="tags">
+  <button class="tag jain" (click)="filterByType('Jain')">Jain</button>
+  <button class="tag egg" (click)="filterByType('Egg')">Egg</button>
+  <button class="tag nonveg" (click)="filterByType('Non Veg')">Non Veg</button>
+  <button class="tag veg" (click)="filterByType('Veg')">Veg</button>
+  <button class="tag all" (click)="clearFilter()">All</button>
+</div>
+
+  <div class="menu-container">
+    <div class="category-block" *ngFor="let item of filteredMenuItems">
+      <div *ngIf="item.dropdowns?.length > 0">
+        <h4 *ngFor="let d of item.dropdowns">{{ d.name }}</h4>
+      </div>
+      <div class="product-card">
+        <div class="product-info">
+          <span class="food-type-icon">{{ item.icon }}</span>
+          <h4>{{ item.name }}</h4>
+          <p class="price">₹{{ item.price }}</p>
+          <p class="desc">{{ item.desc }}</p>
+        </div>
+        <div class="product-visual">
+          <div class="image-wrapper">
+            <img
+              class="product-img"
+              [src]="item.img"
+              [alt]="item.name"
+              *ngIf="item.img"
+            />
+            <button class="add-btn" (click)="openModal(item)">ADD</button>
+          </div>
+          <p class="options-text" *ngIf="item.hasVariants">Options available</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-footer" style="position: relative;">
+    <button class="menu-tab" (click)="toggleMenuModal()">📖 MENU</button>
+    <div class="menu-popup" *ngIf="showMenuModal">
+      <ul>
+       <li *ngFor="let cat of categories" (click)="filterMenuByCategory(cat)">
+  {{ cat }}
+</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="product-modal" *ngIf="isModalOpen">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>{{ selectedProduct?.name }}</h4>
+        <span class="close-modal" (click)="closeModal()">×</span>
+      </div>
+
+    <div class="modal-section"  *ngIf="sizes.length > 0" >
+        <p class="section-title">Size</p>
+        <p class="section-subtitle">Please select any one option</p>
+        <ul class="size-options">
+             <li *ngFor="let size of sizes">
+             <label class="size-row">
+             <img class="size-img" src="gre.jpg" alt="Size" />
+             <span class="size-label">{{ size.label }}</span>
+             <span class="size-price">₹{{ size.price }}</span>
+            <input
+            type="radio"
+            name="size"
+            [value]="size.price"
+            [checked]="selectedSizePrice === size.price"
+            (change)="updateSize(size.price)"
+             />
+           </label>
+           </li>
+       </ul>
+    </div>
+
+     <div class="modal-section" *ngIf="modalAddons?.length">
+  <p class="section-title">Add-on</p>
+  <div *ngFor="let addon of modalAddons" class="addon-item">
+    <label class="size-row">
+      <img class="size-img" [src]="addon.image || 'egg.jpg'" alt="Add-on Image" />
+      {{ addon.name }}
+      <span class="price">₹{{ addon.finalPrice }}</span>
+      <input type="checkbox" [(ngModel)]="addon.selected" />
+    </label>
+  </div>
+</div>
+
+
+
+
+      
+
+      <div class="modal-footer">
+        <div class="qty-selector">
+          <button (click)="updateQty(-1)">−</button>
+          <span>{{ quantity }}</span>
+          <button (click)="updateQty(1)">+</button>
+        </div>
+        <button class="add-to-cart" (click)="addToCart()">
+          ADD ₹ {{ getTotalPrice() | number: '1.2-2' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

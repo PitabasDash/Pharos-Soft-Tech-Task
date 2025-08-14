@@ -1,0 +1,1598 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8f9fa;
+  padding: 10px 20px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  padding-left: 65px; /* Indent title inward */
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  padding-right: 94px; /* Move buttons inward */
+}
+
+.actions button {
+  margin-left: 5px; /* Add a slight margin to position buttons neatly */
+}
+
+
+/*-------------------------------------------------------------------------*/
+/* Container Styling */
+.container {
+  margin-top: 20px;
+  padding: 15px;
+}
+
+/* Responsive Card with Reduced Width and Box Shadow */
+.reduced-width {
+  width: 200%; /* Adjusted for responsiveness */
+  max-width: 750px; /* Limit width to 400px for larger screens */
+  margin: 0 auto; /* Center the card */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Light box shadow for elevation */
+  border-radius: 8px; /* Rounded corners */
+}
+
+/* General Card Styling */
+.card {
+  border: 1px solid #dee2e6;
+  background-color: #ffffff;
+  margin-bottom: 15px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for depth */
+  transition: box-shadow 0.3s ease-in-out; /* Smooth shadow effect */
+}
+
+.card:hover {
+  box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.15); /* Elevation on hover */
+}
+
+/* Card Body */
+.card-body {
+  padding: 20px;
+}
+
+/* Form Title Styling */
+.form-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 10px;
+}
+
+/* Required Field Styling */
+.required {
+  color: red;
+}
+
+/* Textarea Styling */
+textarea.form-control {
+  height: auto;
+}
+
+/* Style for small text */
+.status-textt {
+  display: block; /* Ensure it's on a new line */
+  font-size: 12px; /* Adjust font size as needed */
+  color: #777; /* Light color for the text */
+  margin-top: 5px; /* Add some space above the text */
+  text-align: left; /* Center the text below the toggle */
+}
+.toggle-section {
+  display: flex;
+  /* justify-content: space-between; */
+  gap: 150px;
+  margin-top: 20px;
+}
+
+.toggle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toggle-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.toggle-text {
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+/* Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  background-color: #999; /* default gray */
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #f46b6b; /* red when checked */
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Active state for slider color toggle */
+.slider.active {
+  background-color: #f46b6b;
+}
+
+/*--------------------------------Section Image Gallery Container-----------------------------------------*/
+/* Image Gallery (No changes needed here) */
+.image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  align-items: flex-start;
+  overflow-x: auto;
+}
+
+/* Upload Box (No changes needed here) */
+.upload-box {
+  width: 100px;
+  height: 100px;
+  border: 2px dashed #ced4da;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  font-size: 24px;
+  color: #6c757d;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Image Wrapper */
+.image-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Enlarged Image Wrapper */
+.image-wrapper.enlarged {
+  width: 300px; /* Enlarged width */
+  height: 300px; /* Enlarged height */
+  z-index: 2; /* Bring to the front */
+  transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+/* Uploaded Image */
+.uploaded-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps the image proportional */
+}
+
+
+/* Button Container */
+.button-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0); /* Initially hidden */
+  display: flex;
+  gap: 10px; /* Space between the two buttons */
+  opacity: 0;
+  transition: all 0.3s ease-in-out; /* Smooth appearance */
+}
+
+/* Show Buttons on Hover */
+.image-wrapper:hover .button-container {
+  transform: translate(-50%, -50%) scale(1); /* Center and make visible */
+  opacity: 6; /* Fade in */
+  
+}
+
+/* Star Button */
+.star-btn {
+  all: unset; /* Remove default button styles */
+  font-size: 20px; /* Emoji size */
+  cursor: pointer;
+}
+
+/* Cancel Button */
+.cancell-btn {
+  all: unset; /* Remove default button styles */
+  font-size: 20px; /* Emoji size */
+  cursor: pointer;
+}
+
+/* Button Hover Effect */
+.star-btn:hover,
+.cancell-btn:hover {
+  transform: scale(1.2); /* Slightly enlarge on hover */
+  transition: transform 0.2s ease-in-out;
+}
+
+
+
+.roww {
+  display: flex;
+  gap: 15px; /* Add spacing between cards */
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .reduced-width {
+    width: 90%; /* Adapt to smaller screen sizes */
+    max-width: none; /* Remove max-width restriction */
+  }
+
+  .card {
+    margin-bottom: 10px;
+  }
+}
+
+.reduced {
+  width: 200%;
+}
+.catwid {
+  width: 100%;
+  display: inline-block;
+  height: 100%;
+  padding-bottom: 5px;
+}
+.cancell-btnn,
+.star-btnn {
+                    background: transparent;
+                    border: none;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    font-size: 14px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 28px;
+                    height: 28px;
+}
+
+/*-------------------------Product-------Section -----------------------------------------*/
+/* Product Type Section */
+.product-type-section {
+  display: flex;
+  flex-direction: column; /* Stack rows vertically */
+  gap: 8px; /* Minimal gap between rows */
+}
+
+/* Product Type Row */
+.product-type-row {
+  display: flex; /* Align checkboxes in a row */
+  gap: 10px; /* Spacing between checkboxes in the row */
+}
+
+/* Product Type Section */
+.product-type-section {
+  display: flex;
+  flex-direction: column; /* Stack rows vertically */
+  gap: 8px; /* Minimal gap between rows */
+}
+
+/* Product Type Row */
+.product-type-row {
+  display: flex; /* Align checkboxes in a row */
+  gap: 10px; /* Spacing between checkboxes in a row */
+}
+
+/* Checkbox Colors - Forced with !important */
+input[type='radio'] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+
+  &:checked {
+    background-color: green; 
+    border-color: green;
+  }
+
+  &[value='Non-veg']:checked {
+    background-color: red;
+    border-color: red;
+  }
+
+  &[value='Egg']:checked {
+    background-color: yellow;
+    border-color: yellow;
+  }
+
+  &[value='Jain']:checked {
+    background-color: orange;
+    border-color: orange;
+  }
+
+  &[value='None']:checked {
+    background-color: lightgray;
+    border-color: lightgray;
+  }
+  
+}
+
+
+.hei {
+  margin-top: 18px;
+}
+/*----------------------------tax----------------------------------------*/
+small {
+  font-size: .875em;
+   font-weight: 400;
+}
+.calculation-section {
+  margin: 0; /* Remove margin for the entire section */
+  padding: 0; /* No padding */
+}
+
+.calculation-item {
+  display: flex;
+  flex-direction: column; /* Stack value and label vertically */
+  align-items: flex-start; /* Align everything to the start */
+  margin: 0; /* No margin */
+  gap: 0; /* No gaps between value and label */
+}
+
+.value {
+  font-size: 16px;
+  color: #4a4a4a; /* Dark gray */
+  font-weight: bold;
+  margin: 0; /* No margin */
+  padding: 0; /* No padding */
+}
+
+.label {
+  font-size: 12px;
+  color: #4a4a4a; /* Same dark gray */
+  font-weight: normal;
+  margin: 0; /* No margin */
+  padding: 0; /* No padding */
+}
+
+.calculation-symbol {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000; /* Black */
+  margin: 0; /* No margin */
+  padding: 0; /* No padding */
+}
+.tax-sel{
+  width: 209%;
+}
+
+
+/*--------------------------Sction---3------&------Sction---4----------------------------------*/
+/* Form Container */
+.custom-checkboxx {
+  margin-left: 124px;
+  cursor: pointer;
+  background-color: orangered;
+  width: 16px;
+  height: 16px;
+}
+.custom-form-container {
+  margin: 20px auto;
+  max-width: 600px;
+  padding: 1px;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Form Group */
+.custom-form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Space between elements */
+}
+
+.custom-label {
+  font-size: 1.0rem;
+  color: #000 !important;
+}
+
+/* Input Wrapper */
+.custom-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative; /* To ensure alignment with side items */
+}
+
+.custom-select-input {
+  width: 60%;
+  padding: 8px;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Selected Items Next to Input */
+.custom-selected-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 10px;
+}
+
+.custom-inline-option {
+  background-color: #c3c5c7;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.custom-remove-icon {
+  margin-left: 5px;
+  cursor: pointer;
+  color: #060606;
+  font-size: 1rem;
+}
+
+/* Add Button Below Input */
+.custom-add-btn {
+  align-self: flex-start;
+ 
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.custom-add-btn:hover {
+  background-color: #23272b;
+}
+/*--------------------------------Sction---4-----------------------------------------*/
+.custom-inline-input {
+  background-color: #c3c5c7;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.custom-remove-icon {
+  margin-left: 5px;
+  cursor: pointer;
+  color: #060606;
+  font-size: 1rem;
+}
+.customm-input {
+  width: 60%;
+}
+/* Note Text */
+.note-text {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+/* Schedule Slots Div */
+.schedule-slots {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Space between time gap divs */
+}
+
+/* Time Gap Div */
+/* Ensure proper spacing and alignment for Schedule Slots */
+.schedule-slots {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping if slots exceed the container width */
+  gap: 10px; /* Space between time gap divs */
+}
+
+/* Styling for Individual Time Gap Divs */
+.slot-div {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8f9fa;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #333;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 8px; /* Space between rows */
+}
+
+.slot-div:hover {
+  background-color: #e2e6ea;
+}
+
+/* Cancel Button for Time Gap Divs */
+.slot-cancel-btn {
+  background: none;
+  border: none;
+  color: red;
+  margin-left: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.slot-cancel-btn:hover {
+  color: darkred;
+}
+
+
+/*--------------------------------Section 5-----------------------------------------*/
+/* Allow Scheduling Checkbox */
+/* Form Title */
+.form-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Allow Scheduling Checkbox */
+.allow-scheduling-wrapper {
+  /* display: flex; */
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.custom-scheduling-label {
+  font-size: 1rem;
+  color: #333333;
+}
+
+.custom-checkbox {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* Scheduling Inputs Layout */
+.schedule-configuration {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Space between rows */
+  margin-top: 15px;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.schedule-label {
+  font-size: 1rem;
+  flex: 0 0 40%; /* Fixed width for the label */
+  margin-right: 10px;
+}
+
+.schedule-input {
+  flex: 1; /* Input takes the remaining space */
+  padding: 8px;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Notes Below Specific Inputs */
+.schedule-note {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-left: 42%; /* Align with the input */
+
+}
+.gap  {
+  margin-left: 42%;
+  
+}
+/*--------------------------------Section 6-----------------------------------------*/
+/* Container for Product Options */
+.product-options-container {
+  display: flex;
+  flex-direction: column; /* Stack sections vertically */
+  gap: 15px; /* Space between sections */
+  margin: 20px 0;
+}
+
+/* Option Section Styling */
+.option-section {
+  display: flex;
+  align-items: center; /* Align checkbox and label */
+}
+
+/* Checkbox and Label Styling */
+.checkbox-label {
+  display: flex;
+  align-items: center; /* Align label with the checkbox */
+  font-size: 1rem; /* Font size for label */
+  color: #333; /* Text color */
+  cursor: pointer;
+}
+
+/* Container for Checkboxes */
+.checkbox-container {
+  display: flex;
+  align-items: flex-start; /* Aligns items to the top */
+  gap: 100px; /* Gap between the two checkbox sections */
+  margin-top: 20px; /* Adds space above the container */
+}
+
+/* Individual Checkbox Section */
+.checkbox-section {
+  display: flex;
+  flex-direction: column; /* Ensures headings are on top */
+  align-items: flex-start; /* Aligns content to the left */
+}
+
+/* Heading Styling */
+.checkbox-heading {
+  font-size: 1rem;
+  margin-bottom: 5px; /* Space between heading and checkbox */
+  color: #333; /* Optional: Customize the heading color */
+}
+
+/* Label and Checkbox Styling */
+.checkbox-label {
+  display: flex;
+  align-items: center; /* Aligns label text with the checkbox */
+  font-size: 0.9rem;
+  color: #333; /* Customize label color */
+}
+
+.custom-checkbox {
+  margin-right: 10px; /* Adds space between checkbox and label text */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #007bff; /* Customize checkbox color */
+}
+h6 {
+  margin-left: 12px;
+  margin-bottom: 9px;
+}
+/*--------------------------------Section 7-----------------------------------------*/
+/* General container to manage spacing and alignment */
+
+/* Individual input containers */
+.input-collapse-item {
+  display: flex;
+  flex-direction: column; /* Ensures label is above the input */
+  gap: 10px; /* Space between each input */
+  padding: 10px;
+  border-radius: 5px; /* Smooth rounded edges */
+  background-color: #f9f9f9; /* Light background for visibility */
+  margin-bottom: 8px;
+  width: 145%;
+}
+
+/* Input styles */
+.input-collapse-item input {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #888; /* Slightly darker border for input fields */
+  border-radius: 4px;
+  transition: all 0.3s ease; /* Add smooth transitions */
+  width: 100%;
+}
+
+/* Hover and focus effects for inputs */
+.input-collapse-item input:hover,
+.input-collapse-item input:focus {
+  border-color: #007bff; /* Change border color on hover or focus */
+  background-color: #e6f3ff; /* Light blue background on focus */
+  outline: none; /* Remove default browser outline */
+}
+
+/* Responsive behavior - Collapse into columns for larger screens */
+@media (min-width: 768px) {
+  .input-collapse-container {
+            /* Horizontally align items on larger screens */
+    flex-wrap: wrap; /* Allow inputs to wrap if there's not enough space */
+    gap: 20px;
+  }
+
+  .input-collapse-item {
+    flex: 1 1 calc(33.333% - 20px); /* Each input takes 1/3 of the container */
+    min-width: 200px; /* Minimum size to prevent excessive shrinking */
+  }
+}
+
+.variant-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  flex-wrap: wrap; /* Ensure elements wrap on smaller screens */
+}
+
+.checkbox-group {
+  width: 100%; /* Default to full width on small screens */
+}
+
+.checkbox-group h6 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.checkbox-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.custom-types {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.custom-types input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+.add-btn {
+  background-color: #000;
+  color: #fff;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.input-group {
+  width: 100%; /* Full width on smaller screens */
+}
+
+.input-group h6 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.input-field {
+  margin-bottom: 15px;
+}
+
+.input-field input {
+  width: 150%;
+  padding: 8px;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+/* Media Queries for Responsive Design */
+@media (min-width: 768px) {
+  .checkbox-group {
+    width: 40%; /* Side-by-side layout for larger screens */
+  }
+
+  .input-group {
+    width: 55%; /* Side-by-side layout for inputs */
+  }
+}
+.variant-item {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Spacing between checkbox, name, and delete icon */
+  margin-bottom: 8px; /* Spacing between items */
+}
+
+.delete-icon {
+  cursor: pointer;
+  color: red;
+  margin-bottom: 9px;
+}
+.delete-btn {
+  height: 15px;
+  width: 15px;
+  margin-bottom: 3px;
+}
+
+/*-------------------------------- Modal Section -----------------------------------------*/
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Container */
+.modal-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cancel-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #f44336;
+}
+
+/* Form Group */
+.form-groupp {
+  margin-bottom: 15px;
+}
+
+.form-groupp label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.form-groupp input,
+.form-groupp select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-groupp input:focus,
+.form-groupp select:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+/* Error Message */
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* Modal Buttons */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-discard {
+  background-color: #f44336;
+  color: #fff;
+}
+
+/* Delete Confirmation Modal */
+
+.delete-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Ensure the modal is on top */
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px; /* Set width for the modal */
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.modal-content p {
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.no-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.yes-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+ .for input {
+  width: 60%;
+ }
+ .price-tax {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.price-input-wrapper {
+  flex: 1;
+}
+
+.tax-display {
+  white-space: nowrap;
+  font-size: 14px;
+  color: #6b7280; /* Subtle gray */
+}
+
+ ul {
+  border: 1px solid #ccc;
+  max-height: 150px;
+  overflow-y: auto;
+  background: white;
+  position: absolute;
+  z-index: 10;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Dropdown list styling */
+.dropdown-list {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  width: 50%;
+  z-index: 1000;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+
+  /* Firefox */
+  scrollbar-width: none;
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Hide scrollbar in Chrome, Safari, Edge */
+.dropdown-list::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.dropdown-list::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: #2d03ff;
+  color: white;
+}
+
+
+
+/* Modal Container of remove section */
+
+/* Modal Container */
+.confirmation-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  text-align: center;
+}
+
+/* Modal Title */
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 16px;
+}
+
+/* Modal Message */
+.modal-message {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Buttons Container */
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+/* "No" Button */
+.no-button {
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.no-button:hover {
+  background-color: #333; /* Slightly lighter black */
+}
+
+/* "Yes" Button */
+.yes-button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.yes-button:hover {
+  background-color: #cc0000; /* Slightly darker red */
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/*-------------------------------- validation error Section -----------------------------------------*/
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+input.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: red;
+}
+select.ng-invalid.ng-touched {
+  border-color: red;
+}
+.input-container.invalid input {
+  border: 2px solid red; /* Red border for invalid fields */
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.input-container input.ng-invalid.ng-touched {
+  border: 2px solid red; /* Highlight invalid fields */
+}
+input[type="number"] {
+-moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"]::-ms-clear,
+input[type="number"]::-ms-reveal {
+  display: none;
+}
+
+/*--------------------------------Section -----------------------------------------*/
+.variant-card {
+  margin-bottom: 20px;
+  border: 0px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.variant-section {
+  margin: 16px;
+}
+.calculation-container {
+  display: flex;
+  flex-direction: column; /* Forces stacking of calculation and button */
+  width: 100%;
+}
+
+.calculation-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.form-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.variant-name-input {
+  width: 40%;
+}
+
+.custom-input {
+  border-radius: 4px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+.form-check-inline {
+  margin-right: 10px;
+}
+
+.remove-btn {
+  cursor: pointer;
+}
+
+.variant-fields {
+  gap: 10px;
+}
+
+.field-item {
+  margin-bottom: 15px;
+}
+.check {
+  
+  margin-top: 29px;
+}
+.d-flex{
+  gap: 10px;
+}
+.rig {
+  text-align: right !important;
+}
+.variant-sectionn {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  clear: both; /* Ensures it doesn't get wrapped beside input fields */
+  flex-wrap: wrap; /* Allows it to go to the next line if necessary */
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap; /* Allows inputs to wrap when needed */
+  gap: 10px;
+  align-items: flex-end; /* Aligns inputs and buttons properly */
+}
+
+.add-btn {
+  background-color: black;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  width: fit-content;
+  margin-top: 10px; /* Ensures it has space from the last input */
+}
+
+
+.left-0 {
+  position: relative;
+  left: -30px;
+}
+.Default {
+  color: red;
+}
+.price {
+  height: 65%;
+}
+/* Apply this to all input fields */
+.input-container {
+  display: flex;
+  flex-direction: column; /* Ensures label is above the input */
+  margin-bottom: 16px; /* Adds spacing between inputs */
+}
+
+.input-container label {
+  font-weight: bold; /* Make labels bold for better visibility */
+  margin-bottom: 4px; /* Adds space between the label and input */
+}
+
+.input-container input {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc; /* Adds a border to the inputs */
+  border-radius: 4px; /* Smooth corners */
+  box-sizing: border-box; /* Ensures padding is included in width/height */
+  width: 100%; /* Makes the input take full width of the container */
+}
+
+.variant-list {
+  margin-top: 20px;
+}
+
+.variant-list h5 {
+  font-size: 18px;
+  margin-bottom: 16px; /* Adds space below the heading */
+}
+
+
+
+.input-container {
+  display: flex;
+  flex-direction: column; /* Keeps label above the input */
+
+}
+
+.input-container label {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.input-container input {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+ 
+/*-------------------------------- AASection -----------------------------------------*/
+/* Container for category sections */
+
+.addon-listt {
+  display: flex;
+  flex-direction: column;  /* Stack items vertically */
+  gap: 10px;               /* Space between items */
+  width: 100%;
+}
+
+.addon-itemm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  width: 300%;             /* Take full width of the container */
+  max-width: 600px;        /* Optional: cap the maximum width */
+  margin: 0 auto;          /* Center if the container is wider */
+  box-sizing: border-box;
+  flex-shrink: 0;          /* Prevent shrinking if possible */
+}
+.category-containerr {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap; /* Allows multiple categories to align properly */
+  align-items: flex-start; /* Align categories at the top */
+}
+
+
+
+
+
+/* Adjust image size, for example */
+.record-button {
+  width: 1rem;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Optional: adjust details container */
+.addon-details {
+  flex-grow: 1;
+}
+
+/* Delete icon styling */
+.delete-icon {
+  cursor: pointer;
+}
+
+/* Category Header (Title + Dropdown) */
+.category-container {
+  display: flex;
+  flex-wrap: wrap; /* Allows multiple categories to align properly */
+  align-items: flex-start; /* Align categories at the top */
+  gap: 20px;
+}
+
+.category-section {
+  display: flex;
+  flex-direction: column; /* Ensures addons inside stay stacked */
+  min-width: 270px; /* Prevents uneven width issues */
+  flex: 1; /* Ensures equal spacing */
+  max-width: 300px; /* Prevents it from stretching too much */
+}
+
+
+.category-title {
+  font-weight: bold;
+  color: #6c6c6c;
+  margin: 5px 0;  /* Reduced margin */
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+.addon-list {
+  display: flex;
+  flex-direction: row; /* Ensures a row layout */
+  flex-wrap: nowrap; /* Prevents wrapping to the next line */
+  gap: 10px; /* Adjust spacing between items */
+  white-space: nowrap; /* Ensures items stay in a row */
+}
+
+.addon-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  justify-content: space-between;
+  border: 1px solid #e0e0e0;
+  flex-shrink: 0; /* Prevents items from shrinking */
+}
+
+
+.addon-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #e74c3c; /* Red Checkbox */
+}
+
+.addon-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 180px;
+}
+
+.addon-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.price-tax {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  
+}
+
+
+.addon-category {
+  font-size: 13px;
+  font-weight: bold;
+  color: #6c6c6c;
+  margin-bottom: 12px;
+}
+
+.addon-price {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+.addon-tax {
+  font-size: 12px;
+  color: #777;
+}
+
+.addon-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
+  margin-top: -15px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #444;
+  margin-left: 14px;
+}
+.record-button {
+  height: 1rem;
+  width: 1rem;
+  margin-right: 14px;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  width: 350px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.modal-body p {
+  margin: 20px 0;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: black;
+  color: white;
+}
+
+.custom-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px;
+}
+
+.cancel-btn {
+  background-color: #333;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.confirm-delete-btn {
+  background-color: #d9534f; /* Red color for delete */
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.confirm-delete-btn:hover {
+  background-color: #c9302c;
+}

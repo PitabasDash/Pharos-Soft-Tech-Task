@@ -1,0 +1,91 @@
+<div class="menu-card" *ngIf="showForm">
+  <div class="form-section">
+    <h3>{{ isEditing ? 'Edit Menu' : 'Add Menu' }}</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="menuName">Menu Name</label>
+        <input
+          type="text"
+          id="menuName"
+          [(ngModel)]="menuForm.name"
+          class="form-input"
+          placeholder="Enter menu item name"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="price">Price</label>
+        <input
+          type="number"
+          id="price"
+          [(ngModel)]="menuForm.price"
+          placeholder="Enter price"
+          class="form-input"
+        />
+      </div>
+      <div class="form-group full-width">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          rows="2"
+          [(ngModel)]="menuForm.description"
+          placeholder="Enter description..."
+        ></textarea>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <button class="cancel-btn" (click)="cancelForm()">Cancel</button>
+      <button
+        class="save-btn"
+        (click)="saveMenu()"
+        [disabled]="!menuForm.name"
+      >
+        {{ isEditing ? 'Update' : 'Save' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search menu..."
+    class="search-input"
+    
+  />
+  <button  (click)="searchMenu()">Search</button>
+  <button  (click)="resetSearch()">Reset</button>
+ <button *ngIf="canAdd" (click)="toggleForm()" class="add">+ Add New</button>
+</div>
+
+<table class="styled-table">
+  <thead>
+    <tr>
+      <th>Sl No</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Price</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let opt of paginatedOptions(); let i = index">
+      <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+      <td>{{ opt.name }}</td>
+      <td>{{ opt.description }}</td>
+      <td>{{ opt.price }}</td>
+      <td>
+  <button *ngIf="canEdit" (click)="startEditById(opt._id)" class="edit-btn">Edit</button>
+  <button *ngIf="canDelete" (click)="deleteOption(opt._id)" class="delete-btn">Delete</button>
+</td>
+
+    </tr>
+  </tbody>
+</table>
+
+<div class="pagination-controls">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">Previous</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+</div>

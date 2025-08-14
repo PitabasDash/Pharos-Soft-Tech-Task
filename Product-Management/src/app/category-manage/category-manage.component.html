@@ -1,0 +1,236 @@
+<form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="title">Add Category</div>
+    <div class="actions">
+      <button type="submit" class="btn btn-dark">Save</button>
+      <button type="button" class="btn btn-dark">Discard</button>
+    </div>
+  </div>
+</form>
+
+
+<div class="container">
+  <div class="row">
+    <!-- Left Column -->
+    <div class="col-md-6">
+
+      <!-- First Section -->
+ <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+<div class="card" >
+  <div class="card-body">
+    <h5 class="form-title">Category</h5>
+
+    <!-- Category Name -->
+    <h5 class="card-title">
+      Category Name <span class="require">*</span>
+    </h5>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="categoryName"
+      placeholder="Enter Category Name"
+      [ngClass]="{
+        'is-invalid':
+        categoryForm.get('categoryName')?.invalid &&
+        categoryForm.get('categoryName')?.touched,}"
+    />
+    <div *ngIf="categoryForm.get('categoryName')?.touched && categoryForm.get('categoryName')?.invalid" class="text-danger mt-1">
+      Category Name is required.
+    </div>
+
+    <!-- Short Description -->
+    <div class="mt-3">
+      <h5 class="card-title">
+        Short Description <span class="require">*</span>
+      </h5>
+      <textarea
+        class="form-control"
+        formControlName="shortDescription"
+        rows="2"
+        placeholder="Enter Short Description"
+        [ngClass]="{
+          'is-invalid':
+          categoryForm.get('shortDescription')?.invalid &&
+          categoryForm.get('shortDescription')?.touched,}"
+      ></textarea>
+      <div *ngIf="categoryForm.get('shortDescription')?.touched && categoryForm.get('shortDescription')?.invalid" class="text-danger mt-1">
+        Short Description is required.
+      </div>
+    </div>
+  </div>
+</div>
+ </form>
+ <!-- End Section -->
+        <!-- SUB-CATEGORY SECTION -->
+        <form [formGroup]="subCategoryForm " (ngSubmit)="onSubmit()">
+        <div class="card" >
+          <div class="card-body">
+            <h5 class="form-title">Sub-Category</h5>
+        
+            <!-- Sub-Category Name -->
+            <h5 class="card-title">Name <span class="require">*</span></h5>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="subCategoryName"
+              placeholder="Enter Name"
+              [ngClass]="{
+                'is-invalid': subCategoryForm.get('subCategoryName')?.invalid && subCategoryForm.get('subCategoryName')?.touched
+              }"
+            />
+            <div *ngIf="subCategoryForm.get('subCategoryName')?.touched && subCategoryForm.get('subCategoryName')?.invalid" class="text-danger mt-1">
+              Sub-Category Name is required.
+            </div>
+        
+            <!-- Sub-Category Description -->
+            <div class="mt-3">
+              <h5 class="card-title">Description <span class="require">*</span></h5>
+              <textarea
+                class="form-control"
+                rows="2"
+                formControlName="subCategoryDescription"
+                placeholder="Add Description"
+                [ngClass]="{
+                  'is-invalid': subCategoryForm.get('subCategoryDescription')?.invalid && subCategoryForm.get('subCategoryDescription')?.touched
+                }"
+              ></textarea>
+              <div *ngIf="subCategoryForm.get('subCategoryDescription')?.touched && subCategoryForm.get('subCategoryDescription')?.invalid" class="text-danger mt-1">
+                Sub-Category Description is required.
+              </div>
+            </div>
+        
+            <!-- Add Sub-Category Button -->
+           <button
+  type="button"
+  class="btn btn-dark custom-add-btn mt-3"
+  (click)="editIndex !== null ? updateSubCategory() : addSubCategory()"
+>
+  {{ editIndex !== null ? 'Update Sub-Category' : 'Add Sub-Category' }}
+</button>
+
+        
+            <!-- Table to display added sub-categories -->
+            <div *ngIf="subCategories.length > 0" class="mt-3">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let subCategory of subCategories; let i = index">
+                    <td>{{ subCategory.name }}</td>
+                    <td>{{ subCategory.description }}</td>
+                    <td>
+                      <img src="/assets/Yedt.png" class="Edt-button" (click)="editSubCategory(i)">
+                      <img src="/assets/Rdel.png" class="Del-button" (click)="deleteSubCategory(i)">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        </form>
+    <!-- End Section -->
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-6">
+          <!--Category Status Section -->
+      <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+      <div class="card" >
+        <div class="card-body">
+          <div class="toggle-section">
+            <!-- Category Status -->
+            <div class="toggle-item">
+              <label class="toggle-label">Category Status</label>
+              <label class="switch">
+                <input type="checkbox" formControlName="categoryStatus" />
+                <span class="slider round" 
+                      [ngClass]="{ 'active': categoryForm.get('categoryStatus')?.value }">
+                </span>
+              </label>
+              <div class="toggle-text" 
+                   [style.color]="categoryForm.get('categoryStatus')?.value ? '#f46b6b' : '#999'">
+                {{ categoryForm.get('categoryStatus')?.value ? 'Active' : 'Inactive' }}
+              </div>
+            </div>
+      
+            <!-- Show on Home Page -->
+            <div class="toggle-item">
+              <label class="toggle-label">Show on Home page</label>
+              <label class="switch">
+                <input type="checkbox" formControlName="showOnHomepage" />
+                <span class="slider round" 
+                      [ngClass]="{ 'active': categoryForm.get('showOnHomepage')?.value }">
+                </span>
+              </label>
+              <div class="toggle-text" 
+                   [style.color]="categoryForm.get('showOnHomepage')?.value ? '#f46b6b' : '#999'">
+                {{ categoryForm.get('showOnHomepage')?.value ? 'Show' : 'Hide' }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          </form>
+      <!-- End Section -->
+     <!-- Category Images Card -->
+     <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+     <div class="card" (ngSubmit)="onSubmit()">
+      <div class="card-body">
+        <h5 class="form-title">Category Images *</h5>
+    
+        <div class="image-upload-container">
+          <div class="upload-box" (click)="openFileDialog()">+</div>
+        
+          <div *ngFor="let image of selectedImages" class="image-box">
+            <img [src]="image" alt="Uploaded Image" />
+          </div>
+        </div>
+        <!-- Hidden file input for selecting images
+        <input type="file" (change)="onImageSelect($event)" style="display: none;" /> -->
+      </div>
+    </div>
+     </form>
+   <!-- Category Images Card End-->
+
+     <!-- Search Configuration Card -->
+     <div class="card" >
+      <div class="card-body">
+        <h5 class="form-title">Search Configuration</h5>
+        <form [formGroup]="keywordForm" (ngSubmit)="onSubmit()">
+          <div class="search-section">
+            <div class="left">
+              <label>Add Keyword</label>
+              <input type="text" placeholder="Tags" formControlName="keyword" />
+              <button class="add-btn btn btn-dark" type="button" (click)="addKeyword()">Add</button>
+    
+              <div class="tags">
+                <span class="tag" *ngFor="let tag of tags; let i = index">
+                  {{ tag }}
+                  <span class="remove" (click)="removeKeyword(i)">×</span>
+                </span>
+              </div>
+            </div>
+            <div class="right">
+              <p>
+                Note: Search keywords will help your customers by showing relevant
+                products when searching for a wide variety of keywords
+              </p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    
+  <!-- Search Configuration Card End -->
+
+    <!-- End Right Column -->
+  </div>
+</div>

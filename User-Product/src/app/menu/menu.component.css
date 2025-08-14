@@ -1,0 +1,435 @@
+/* Menu Container */
+.menu-tab-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Search */
+.search-bar {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 8px 35px 8px 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  font-size: 16px;
+}
+
+.search-img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 10px 0 20px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tag.jain {
+  background-color: #f3ad42;
+}
+.tag.egg {
+  background-color: #ffe347;
+  color: #333;
+}
+.tag.nonveg {
+  background-color: #ff6d6d;
+}
+.tag.veg {
+  background-color: #98dc62;
+}
+
+/* Product Cards */
+.category-block h3 {
+  margin-top: 1.5rem;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.product-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 1px dashed #ccc;
+  padding: 10px 0;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.product-info {
+  flex: 1;
+  max-width: 60%;
+}
+
+.food-type-icon {
+  font-size: 18px;
+}
+
+.product-info h4 {
+  margin: 5px 0 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.product-info .price {
+  font-weight: bold;
+  color: #333;
+  margin: 4px 0;
+}
+
+.product-info .desc {
+  font-size: 13px;
+  color: #777;
+}
+
+.product-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.image-wrapper {
+  position: relative;
+}
+
+.product-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.image-wrapper .add-btn {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #a3cf4b;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.options-text {
+  font-size: 12px;
+  color: #a3cf4b;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Footer */
+.tab-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.menu-tab {
+  background-color: #000;
+  color: #fff;
+  border-radius: 20px;
+  padding: 10px 30px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .product-card {
+    /* flex-direction: column; */
+    align-items: center;
+    /* text-align: center; */
+  }
+
+  .product-info {
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .product-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .product-visual {
+    align-items: center;
+  }
+}
+
+/* --------------------- */
+/* MODAL STYLES BELOW ↓ */
+/* --------------------- */
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9); /* Almost black */
+  z-index: 9997;
+  backdrop-filter: none; /* No blur */
+}
+
+
+/* Modal Container */
+.product-modal {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 100%;
+  max-width: 829px;
+  background: #fff;
+  box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.2);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  z-index: 9999;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+/* Slide Animation */
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(100%);
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Modal Content */
+.modal-content {
+  padding: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.close-modal {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.size-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.size-options li {
+  margin-bottom: 10px;
+}
+
+/* Style for both radio & checkbox labels */
+.size-options label,
+.modal-section label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  gap: 10px; /* Optional: for spacing between text and checkbox */
+}
+
+/* Keep the input on the right */
+.size-options input[type="radio"],
+.modal-section input[type="checkbox"] {
+  margin-left: 10px;
+  margin-right: 0;
+}
+
+/* Optional: align price near checkbox */
+.size-options .price,
+.modal-section .price {
+  margin-left: auto;
+  margin-right: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+.price {
+  color: #333;
+  font-weight: bold;
+}
+
+/* Quantity */
+.qty-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f3f3;
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.qty-selector button {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dcdcdc;
+}
+
+.qty-selector span {
+  font-weight: bold;
+  font-size: 16px;
+}
+.size-options {
+  padding: 0;
+  list-style: none;
+}
+
+.size-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+ 
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  
+  cursor: pointer;
+}
+
+.size-img {
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+.size-label {
+  flex-grow: 1;
+  text-align: left;
+  margin-left: 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.size-price {
+  margin-right: 10px;
+  font-weight: bold;
+  color: #2c2c2c;
+}
+
+
+/* Add to Cart */
+.add-to-cart {
+  background-color: #a3cf4b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  flex-grow: 1;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+/* Menu Modal Sty */
+.menu-popup {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  min-width: 120px;
+}
+
+.menu-popup ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-popup li {
+  padding: 6px 0;
+  
+  text-align: center;
+  cursor: pointer;
+}
+
+.menu-popup li:last-child {
+  border-bottom: none;
+}

@@ -1,0 +1,26 @@
+<div>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="email">Email:</label>
+      <input id="email" type="email" formControlName="email" required />
+      <div *ngIf="loginForm.get('email')?.hasError('required') && loginForm.get('email')?.touched">
+        This field is required
+      </div>
+    </div>
+
+    <div>
+      <label for="password">Password:</label>
+      <input id="password" type="password" formControlName="password" required />
+      <div *ngIf="loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched">
+        This field is required
+      </div>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <div style="margin-top: 20px; text-align: center;">
+      <span>Don't have an account?</span>
+      <a routerLink="/register" style="color: #007bff; text-decoration: none; margin-left: 5px;">Register</a>
+    </div>
+  </form>
+</div>

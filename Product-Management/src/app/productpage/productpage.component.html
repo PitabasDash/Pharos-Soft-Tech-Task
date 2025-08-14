@@ -1,0 +1,1701 @@
+<form [formGroup]="productForm" (ngSubmit)="onSave()">
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="title">Add Product</div>
+    <div class="actions">
+      <button type="submit" class="btn btn-dark">Save</button>
+      <button type="button" class="btn btn-dark" >Discard</button>
+    </div>
+  </div>
+</form>
+
+<!-- // ------------------------------------------------------// -->
+<div class="container">
+  <!-- Left and Right Columns -->
+  <div class="row">
+    <!-- Left Column -->
+    <div class="col-md-6">
+      <div class="col-md-6">
+        <div class="card form-container reduced-width">
+          <div class="card-body">
+            <h5 class="form-title">Basic Information</h5>
+            <form [formGroup]="productForm" (ngSubmit)="onSave()">
+              <div class="form-group">
+                <label for="product-name">Product Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="product-name"
+                  class="form-control"
+                  formControlName="productName"
+                  placeholder="Enter product name"
+                 [ngClass]="{
+                    'is-invalid':
+                    productForm.get('productName')?.invalid &&
+                    productForm.get('productName')?.touched,
+                  }"
+                />
+                <div *ngIf="productForm.get('productName')?.invalid && productForm.get('productName')?.touched">
+                  <p class="error-message">Product Name is required.</p>
+                </div>
+              </div>
+            
+              <div class="form-group">
+                <label for="short-description">Short Description <span class="required">*</span></label>
+                <textarea
+                  id="short-description"
+                  class="form-control"
+                  formControlName="shortDescription"
+                  placeholder="Enter a short description"
+                  [ngClass]="{
+                    'is-invalid':
+                    productForm.get('shortDescription')?.invalid &&
+                    productForm.get('shortDescription')?.touched,
+                  }"
+                ></textarea>
+                <div
+                  *ngIf="productForm.get('shortDescription')?.invalid && productForm.get('shortDescription')?.touched"
+                >
+                  <p class="error-message">Short Description is required.</p>
+                </div>
+              </div>
+            </form>
+            <form [formGroup]="productForm" (ngSubmit)="onSave()">
+              <div class="form-groupp">
+                <label for="productStatus">Product Status</label>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    id="productStatus"
+                    formControlName="isActive"
+                  />
+                  <span class="slider round" [ngClass]="{ 'active': productForm.get('isActive')?.value }"></span>
+                </label>
+                <small class="status-textt">
+                  {{ productForm.get('isActive')?.value ? 'Active: Orders Accepted' : 'Inactive: Orders Not Accepting' }}
+                </small>
+              </div>
+              
+              
+            </form>
+            
+
+          </div>
+        </div>
+      </div>
+      
+      <form [formGroup]="productForm" (ngSubmit)="onSave()" >
+        <div class="col-md-6 catwid" >
+          <div class="card form-container">
+            <div class="card-body">
+              <div class="form-group row">
+                <!-- Category Dropdown -->
+                <div class="col-6">
+                  <label for="category">Product Category <span class="required">*</span></label>
+                  <select
+  id="category"
+  class="form-select"
+  formControlName="category"
+  (change)="onCategoryChange()"
+  [ngClass]="{
+    'is-invalid': productForm.get('category')?.invalid && productForm.get('category')?.touched
+  }"
+>
+  <option value="" disabled>Select Category</option>
+  <option *ngFor="let category of categories" [value]="category._id">
+    {{ category.categoryName }}
+  </option>
+</select>
+
+                  <div *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched">
+                    <p class="error-message">Product Category is required.</p>
+                  </div>
+                </div>
+                
+                <div class="col-6">
+                  <label for="subcategory">Product Sub-Category <span class="required">*</span></label>
+                  <select
+                    id="subcategory"
+                    class="form-select"
+                    formControlName="subCategories" 
+                    [ngClass]="{
+                      'is-invalid':
+                      productForm.get('subCategories')?.invalid &&
+                      productForm.get('subCategories')?.touched
+                    }"
+                  >
+                    <option value="" disabled>Select Sub-Category</option>
+                    <option *ngFor="let sub of subCategories" [value]="sub._id">{{ sub.name }}</option>
+                  </select>
+                  <div *ngIf="productForm.get('subCategories')?.invalid && productForm.get('subCategories')?.touched">
+                    <p class="error-message">Product Sub-Category is required.</p>
+                  </div>
+                </div>
+                
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      
+      
+      <!-- two product and product  Section -->
+      <form [formGroup]="productForm" (ngSubmit)="onSave()">
+      <div class="row">
+        <div class="col-6">
+          <div class="card form-container small-card">
+            <div class="card-body">
+              <h5 class="form-title">Product Type</h5>
+              <div class="product-type-section">
+                <!-- Row 1 -->
+                <div class="product-type-row">
+                  <div class="form-chec">
+                    <label>
+                      <input type="radio" name="productType" value="Veg"   formControlName="productType" /> Veg
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <label>
+                      <input type="radio" name="productType" value="Non-veg"   formControlName="productType" /> Non-Veg
+                    </label>
+                    
+                  </div>
+                  <div class="form-check">
+                    <label>
+                      <input type="radio" name="productType" value="Egg"   formControlName="productType"/> Egg
+                    </label>
+                  </div>
+                </div>
+        
+                <!-- Row 2 -->
+                <div class="product-type-row">
+                  <div class="form-chec">
+                    <label>
+                      <input type="radio" name="productType" value="Jain"   formControlName="productType" /> Jain
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <label>
+                      <input type="radio" name="productType" value="None" checked    formControlName="productType"/> None
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      
+        <!-- Second Card -->
+        <div class="col-6">
+          <div class="card form-container small-card hei">
+            <div class="card-body">
+              <h5 class="form-title">Product Weight</h5>
+              <div class="form-group">
+                <label for="productWeight">Enter Weight (kg)</label>
+                <input
+                type="number"
+                id="productWeight"
+                formControlName="productWeight"
+                class="form-control"
+                placeholder="Enter weight"
+              />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </form>
+      
+
+      <!-- Pricing Section -->
+      <div class="card">
+        <div class="card-body">
+          <h5 class="form-title">Pricing</h5>
+          <div class="container">
+            <!-- Input Fields Section -->
+            <div class="row">
+              <!-- Selling Price Input -->
+              <form [formGroup]="productForm" class="col-md-6 mb-3">
+                <div>
+                  <label for="sellingPrice" class="form-label">
+                    Product Selling Price<span class="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sellingPrice"
+                    placeholder="0.00"
+                    formControlName="sellingPrice"
+                    [ngClass]="{
+                      'is-invalid':
+                      productForm.get('sellingPrice')?.invalid &&
+                      productForm.get('sellingPrice')?.touched,
+                    }"
+                    
+                  />
+                  <div *ngIf="productForm.get('sellingPrice')?.invalid && productForm.get('sellingPrice')?.touched">
+                    <p class="error-message" *ngIf="productForm.get('sellingPrice')?.errors?.['required']">
+                      Product Selling Price is required.
+                    </p>
+                    <p class="error-message" *ngIf="productForm.get('sellingPrice')?.errors?.['pattern']">
+                      Please enter a valid number.
+                    </p>
+                  </div>
+                </div>
+              </form>
+          
+              <!-- Product MRP (Sticker Price) Input -->
+              <form [formGroup]="productForm" (ngSubmit)="onSave()" class="col-md-6 mb-3">
+              <div >
+                <label for="productMRP" class="form-label">Product MRP or Sticker Price</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="productMRP"
+                  placeholder="0.00"
+                  formControlName="productMRP"
+                />
+              </div>
+              </form>
+              <!-- Packaging Charge Input -->
+
+              <form [formGroup]="productForm" class="col-md-6 mb-3">
+                <div>
+                  <label for="packagingCharge" class="form-label">Packaging Charge *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="packagingCharge"
+                    placeholder="0.00"
+                    formControlName="packagingCharge"
+                    [ngClass]="{
+                      'is-invalid':
+                      productForm.get('packagingCharge')?.invalid &&
+                      productForm.get('packagingCharge')?.touched,
+                    }"
+                    
+                  />
+                  <div *ngIf="productForm.get('packagingCharge')?.invalid && productForm.get('packagingCharge')?.touched">
+                    <p class="error-message" *ngIf="productForm.get('packagingCharge')?.errors?.['required']">
+                      Packaging Charge is required.
+                    </p>
+                    <p class="error-message" *ngIf="productForm.get('packagingCharge')?.errors?.['pattern']">
+                      Please enter a valid number.
+                    </p>
+                  </div>
+                </div>
+              </form>
+          
+              <!-- Actual Cost Input (for margin/profit note) -->
+              <form [formGroup]="productForm" (ngSubmit)="onSave()" class="col-md-6 mb-3">
+                <div>
+                  <label for="actualCost" class="form-label">Your Purchase or Input Cost</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="actualCost"
+                    formControlName="actualCost"
+                    placeholder="0.00"
+                  />
+                  <div><small>For Margin/Profit Calculation</small></div>
+                </div>
+              </form>
+              
+              <!-- Tax Dropdown -->
+              <form [formGroup]="productForm" class="col-md-6 mb-3">
+                <div class="mb-3">
+                  <label for="taxRate" class="form-label">Select Tax</label>
+                  <select
+                  class="form-select full-width tax-sel"
+                  id="taxRate"
+                  formControlName="taxRate"
+                  [ngClass]="{
+                    'is-invalid': productForm.get('taxRate')?.invalid &&
+                                  productForm.get('taxRate')?.touched
+                  }"
+                >
+                  <option value="" disabled>Select Tax</option>
+                  <option *ngFor="let tax of taxRates" [value]="tax._id">
+                    {{ tax.name }} ({{ tax.taxRate }}%)
+                  </option>
+                </select>
+                
+                  <div *ngIf="productForm.get('taxRate')?.invalid && productForm.get('taxRate')?.touched">
+                    <p class="error-message">Tax Rate is required.</p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          
+            <!-- Calculation Section -->
+            <form [formGroup]="productForm" (ngSubmit)="onSave()" class="calculation-section mt-4">
+              <div class="calculation-section mt-4">
+                <div class="row align-items-center">
+                  <!-- Selling Price -->
+                  <div class="col-auto calculation-item">
+                    <span class="value">{{ sellingPriceCalculated | number: '1.2-2' }}</span>
+                    <span class="label">Selling Price</span>
+                  </div>
+                  <span class="col-auto calculation-symbol">+</span>
+            
+                  <!-- Commission (12%) -->
+                  <div class="col-auto calculation-item">
+                    <span class="value">{{ commissionCalculated | number: '1.2-2' }}</span>
+                    <span class="label">Commission (12%)</span>
+                  </div>
+                  <span class="col-auto calculation-symbol">+</span>
+            
+                  <!-- Tax -->
+                  <div class="col-auto calculation-item">
+                    <span class="value">{{ taxCalculated | number: '1.2-2' }}</span>
+                    <span class="label">Tax</span>
+                  </div>
+                  <span class="col-auto calculation-symbol">+</span>
+            
+                  <!-- Packaging Charge -->
+                  <div class="col-auto calculation-item">
+                    <span class="value">{{ packagingChargeCalculated | number: '1.2-2' }}</span>
+                    <span class="label">Packaging Charge</span>
+                  </div>
+                  <span class="col-auto calculation-symbol">=</span>
+            
+                  <!-- Customer Price -->
+                  <div class="col-auto calculation-item">
+                    <span class="value">{{ customerPriceCalculated | number: '1.2-2' }}</span>
+                    <span class="label">Customer Price</span>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+      </div>
+
+     <!-- Inventory Section -->
+     <div class="col-md-6" *ngIf="isInventoryMoved" >
+      <div class="card inventory-container  reduced">
+        <div class="card-body">
+          <h5 class="form-title">Inventory</h5>
+          
+          <div class="form-group row align-items-center">
+            <form [formGroup]="productForm" (ngSubmit)="onSave()" class="col-6">
+            <div >
+              <div class="form-check custom-check">
+                <input
+                  class="form-check-input orange-checkbox"
+                  type="checkbox"
+                  id="allow-ordering"
+                  formControlName="allowOrdering"
+                />
+                <label class="form-check-label allow-order-label" for="allow-ordering">
+                  Allow Ordering When Out Of Stock
+                </label>
+              </div>
+            </div>
+          </form>
+            <div class="col-6">
+            
+             <!-- Row 2: SKU Input (Single)  -->
+             <form [formGroup]="productForm">
+              <div class="form-group">
+                <label for="sku">SKU (Stock Keeping Unit) <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="sku"
+                  class="form-control custom-input"
+                  placeholder="Enter SKU"
+                  formControlName="sku"
+                  [ngClass]="{
+                    'is-invalid':
+                    productForm.get('sku')?.invalid &&
+                    productForm.get('sku')?.touched,
+                  }"
+                />
+                <div *ngIf="productForm.get('sku')?.invalid && productForm.get('sku')?.touched">
+                  <p class="error-message" *ngIf="productForm.get('sku')?.errors?.['required']">
+                    SKU is required.
+                  </p>
+                </div>
+              </div>
+            </form>
+            
+            </div>
+          </div>
+      
+          <!-- Row 3: Side-by-Side Inputs  -->
+          <form [formGroup]="productForm" class="form-group row">
+          <div class="form-group row" >
+            <div class="col-6">
+              <label for="stock">Available Stock <span class="required"></span></label>
+              <input
+              type="number"
+              id="stock"
+              class="form-control custom-input"
+              formControlName="stock"
+            />
+            </div>
+            <div class="col-6">
+              <label for="barcode">Barcode No (ISBN, etc.)</label>
+              <input
+              type="text"
+              id="barcode"
+              class="form-control custom-input"
+              formControlName="barcode"
+              placeholder="Enter barcode number"
+            />
+            </div>
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="card image-container gap-adjustment" *ngIf="isUploadSectionMoved">
+      <div class="card-body">
+        <h5 class="form-title">Images</h5>
+        <form [formGroup]="productForm" (ngSubmit)="onSave()">
+          <div class="form-group image-gallery">
+            <!-- Upload Box -->
+            <div class="upload-box" (click)="onAddImage()">
+              <span>+</span>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                style="display: none;"
+                (change)="onImageSelected($event)"
+              />
+            </div>
+        
+            <!-- Each Image Wrapper -->
+            <div *ngFor="let image of images; let i = index" class="image-wrapper" [class.enlarged]="selectedImageIndex === i">
+              <img [src]="image" class="uploaded-image" />
+          
+        
+              <div class="button-container">
+                <button
+                  type="button"
+                  class="star-btn"
+                  (click)="onStarClick(i); $event.stopPropagation()"
+                >
+                  <img src="/assets/img.png" class="star-btnn">
+                </button>
+        
+                <button
+                  type="button"
+                  class="cancell-btn"
+                  (click)="onRemoveImage(i); $event.stopPropagation()"
+                >
+                  <img src="/assets/image.png" alt="" class="cancell-btnn">
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+      
+    </div>
+    
+    <!-- Right Column -->
+   <!--------------------------------Section 1R----------------------------------------- -->
+    <div class="col-md-6 " >
+      <!-- Inventory Section -->
+      <div class="col-md-6" *ngIf="!isInventoryMoved" >
+        <div class="card inventory-container  reduced">
+          <div class="card-body">
+            <h5 class="form-title">Inventory</h5>
+    
+            <div class="form-group row align-items-center">
+              <form [formGroup]="productForm" (ngSubmit)="onSave()" class="col-6">
+                <div >
+                  <div class="form-check custom-check">
+                    <input
+                      class="form-check-input orange-checkbox"
+                      type="checkbox"
+                      id="allow-ordering"
+                      formControlName="allowOrdering"
+                    />
+                    <label class="form-check-label allow-order-label" for="allow-ordering">
+                      Allow Ordering When Out Of Stock
+                    </label>
+                  </div>
+                </div>
+              </form>
+              <div class="col-6">
+              
+               <!-- Row 2: SKU Input (Single)  -->
+               <form [formGroup]="productForm">
+                <div class="form-group">
+                  <label for="sku">SKU (Stock Keeping Unit) <span class="required">*</span></label>
+                  <input
+                    type="text"
+                    id="sku"
+                    class="form-control custom-input"
+                    placeholder="Enter SKU"
+                    formControlName="sku"
+                    [ngClass]="{
+                      'is-invalid':
+                      productForm.get('sku')?.invalid &&
+                      productForm.get('sku')?.touched,
+                    }"
+                  />
+                  <div *ngIf="productForm.get('sku')?.invalid && productForm.get('sku')?.touched">
+                    <p class="error-message" *ngIf="productForm.get('sku')?.errors?.['required']">
+                      SKU is required.
+                    </p>
+                  </div>
+                </div>
+              </form>
+              
+              </div>
+            </div>
+        
+            <!-- Row 3: Side-by-Side Inputs  -->
+          <form [formGroup]="productForm" class="form-group row">
+            <div class="form-group row" >
+              <div class="col-6">
+                <label for="stock">Available Stock <span class="required"></span></label>
+                <input
+                type="number"
+                id="stock"
+                class="form-control custom-input"
+                formControlName="stock"
+              />
+              </div>
+              <div class="col-6">
+                <label for="barcode">Barcode No (ISBN, etc.)</label>
+                <input
+                type="text"
+                id="barcode"
+                class="form-control custom-input"
+                formControlName="barcode"
+                placeholder="Enter barcode number"
+              />
+              </div>
+            </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+     <!--------------------------------Section 2R----------------------------------------- -->
+     <div class="card image-container gap-adjustment" *ngIf="!isUploadSectionMoved">
+      <div class="card-body">
+        <h5 class="form-title">Images</h5>
+        <form [formGroup]="productForm" (ngSubmit)="onSave()">
+          <div class="form-group image-gallery">
+            <!-- Upload Box -->
+            <div class="upload-box" (click)="onAddImage()">
+              <span>+</span>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                style="display: none;"
+                (change)="onImageSelected($event)"
+              />
+            </div>
+        
+            <!-- Each Image Wrapper -->
+            <div *ngFor="let image of images; let i = index" class="image-wrapper" [class.enlarged]="selectedImageIndex === i">
+              <img [src]="image" class="uploaded-image" />
+          
+        
+              <div class="button-container">
+                <button
+                  type="button"
+                  class="star-btn"
+                  (click)="onStarClick(i); $event.stopPropagation()"
+                >
+                  <img src="/assets/img.png" class="star-btnn">
+                </button>
+        
+                <button
+                  type="button"
+                  class="cancell-btn"
+                  (click)="onRemoveImage(i); $event.stopPropagation()"
+                >
+                  <img src="/assets/image.png" alt="" class="cancell-btnn">
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+    
+    <!-- <div class="form-group image-gallery">
+       Upload Box 
+      <div class="upload-box" (click)="onAddImage()">
+        <span>+</span>
+        <input
+          type="file"
+          accept="image/*"
+          multiple
+          style="display: none;"
+          (change)="onImageSelected($event)"
+        />
+      </div>
+    
+       Each Image Wrapper 
+      <div *ngFor="let image of images; let i = index" class="image-wrapper" [class.enlarged]="selectedImageIndex === i">
+        <img [src]="image" class="uploaded-image" />
+    
+        <div class="button-container">
+          <button type="button" class="star-btn" (click)="onStarClick(i); $event.stopPropagation()">
+            <img src="img.png" class="star-btnn">
+          </button>
+          <button type="button" class="cancell-btn" (click)="onRemoveImage(i); $event.stopPropagation()">
+            <img src="image.png" alt="" class="cancell-btnn">
+          </button>
+        </div>
+      </div>
+    </div> -->
+     <!--------------------------------Section 3R----------------------------------------- -->
+     <form [formGroup]="productForm" (ngSubmit)="onSave()">
+      <div class="card form-container">
+        <div class="card-body">
+          <h5 class="form-title">Menu Configuration</h5>
+    
+          <!-- Form Group -->
+          <div class="custom-form-container">
+            <div class="custom-form-group">
+              <label for="dropdownSelection" class="custom-label">Menu Label</label>
+              <div class="custom-input-wrapper">
+                <!-- Dropdown Input -->
+                <select
+                id="dropdownSelection"
+                class="custom-select-input"
+                formControlName="dropdownSelection"
+              >
+                <option value="">Select Menu</option>
+                <option *ngFor="let option of options" [value]="option._id">
+                  {{ option.name }}
+                </option>
+              </select>
+              
+              
+               
+                <!-- Display Selected Items Next to Input Bar -->
+                <div class="custom-selected-inline">
+                  <div *ngFor="let option of selectedOptions" class="custom-inline-option">
+                    {{ option.name }}
+                    <span
+                      class="custom-remove-icon"
+                      (click)="onRemoveOption(option)"
+                    >
+                      &times;
+                    </span>
+                  </div>
+                </div>
+              </div>
+    
+              <!-- Add Button Below Input -->
+              <button
+                type="button"
+                class="btn btn-dark custom-add-btn"
+                (click)="onAddOption()"
+              >
+                Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    
+    
+      
+    <!--------------------------------Section 4R----------------------------------------- -->
+    <form [formGroup]="productForm">
+      <div class="card form-container">
+        <div class="card-body">
+          <h5 class="form-title">Search Configuration</h5>
+    
+          <!-- Form Group -->
+          <div class="custom-form-containerr">
+            <div class="custom-form-group">
+              <label for="keywordSelection" class="custom-label">Add Keyword</label>
+              <div class="custom-input-wrapper">
+                <!-- Text Input -->
+                <input
+                  id="keywordSelection"
+                  type="text"
+                  placeholder="Tags"
+                  class="form-control customm-input"
+                  formControlName="keywordSelection"
+                />
+    
+                <!-- Display Added Keywords Next to the Input -->
+                <div class="custom-selected-inline">
+                  <div
+                    *ngFor="let keyword of productForm.get('keyword')?.value"
+                    class="form-control custom-inline-input"
+                  >
+                    {{ keyword }}
+                    <span
+                      class="custom-remove-icon"
+                      (click)="onRemoveKeyword(keyword)"
+                    >
+                      &times;
+                    </span>
+                  </div>
+                </div>
+              </div>
+    
+              <!-- Add Button Below Input -->
+              <button
+                type="button"
+                class="btn btn-dark custom-add-btn"
+                (click)="onAddKeyword()"
+              >
+                Add
+              </button>
+              <p class="note-text">
+                <small>
+                  Note: Search keywords will help your customers by showing relevant<br>
+                  products when searching for a wide variety of <br>keywords.
+                </small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    
+ <!--------------------------------Section 5R------------------------------------------->
+      <div class="card form-container">
+        <div class="card-body">
+          <h5 class="form-title">Scheduled Order Configuration</h5>
+      
+          <!-- Allow Scheduling Checkbox -->
+          <form [formGroup]="productForm" class="allow-scheduling-wrapper" (ngSubmit)="onSave()">
+          <div >
+            <label for="allow-scheduling" class="custom-scheduling-label">Allow Scheduling</label>
+            <input
+              type="checkbox"
+              class="custom-checkboxx"
+              id="allow-scheduling"
+              [(ngModel)]="allowScheduling"
+              formControlName="allowScheduling"
+              (change)="toggleScheduling()"
+            />
+          </div>
+          </form>
+          <!-- Scheduling Inputs (Conditionally Shown) -->
+          <div *ngIf="allowScheduling" class="schedule-configuration">
+            <!-- Minimum Duration -->
+            <form [formGroup]="productForm">
+              <div class="schedule-row">
+                <label for="minDuration" class="schedule-label">Minimum Duration</label>
+                <select
+                  id="minDuration"
+                  class="schedule-input"
+                  formControlName="minDuration"
+                  [ngClass]="{
+                    'is-invalid':
+                    productForm.get('minDuration')?.invalid &&
+                    productForm.get('minDuration')?.touched,
+                  }"
+                >
+
+                  <option value="" disabled>Select Option</option>
+                  <option *ngFor="let hour of hours" [value]="hour">{{ hour }}</option>
+                </select>
+                
+              </div>
+            </form>
+            
+            <div class="schedule-note">Orders will be accepted after specific hours. Can also be set for individual products.
+            <div *ngIf="productForm.get('minDuration')?.invalid && productForm.get('minDuration')?.touched" >
+              <p class="error-message">Please Select an Option.</p>
+            </div>
+          </div>
+            <!-- Maximum Duration -->
+            <form [formGroup]="productForm" (ngSubmit)="onSave()">
+            <div class="schedule-row">
+              <label for="maxDuration" class="schedule-label">Maximum Duration</label>
+              <select id="maxDuration" class="schedule-input"  formControlName="maxDuration" [ngClass]="{
+                'is-invalid':
+                productForm.get('maxDuration')?.invalid &&
+                productForm.get('maxDuration')?.touched,
+              }">
+                <option value="">Select Option</option>
+                <option *ngFor="let day of days" [value]="day">{{ day }}</option>
+              </select>
+            </div>
+            </form>
+            <div class="schedule-note">Orders will not be accepted beyond this period from current date time.
+              <div *ngIf="productForm.get('maxDuration')?.invalid && productForm.get('maxDuration')?.touched">
+                <p class="error-message">Please Select an Option.</p>
+              </div>
+            </div>
+            <!-- Schedule Slots Label -->
+
+<!-- Slot Hours Gap Dropdown -->
+<div [formGroup]="productForm" (ngSubmit)="onSave()">
+  <!-- Slot Hours Gap Dropdown -->
+  <div class="schedule-row">
+    <label for="slotHoursGap" class="schedule-label">Slot Hours Gap</label>
+    <select
+      id="slotHoursGap"
+      class="schedule-input"
+      formControlName="slotHoursGap"
+      (change)="onAddSlotGap()"
+      [ngClass]="{
+        'is-invalid':
+        productForm.get('slotHoursGap')?.invalid &&
+        productForm.get('slotHoursGap')?.touched,
+      }"
+    >
+      <option value="">Select Option</option>
+      <option *ngFor="let gap of slotGaps" [value]="gap">{{ gap }}</option>
+    </select>
+    
+  </div>
+  <div class="gap" *ngIf="productForm.get('slotHoursGap')?.invalid && productForm.get('slotHoursGap')?.touched">
+    <p class="error-message">Please Select an Option.</p>
+  </div>
+</div>
+
+<!-- Schedule Slots Label -->
+<div class="schedule-row">
+  <label class="schedule-label">Schedule Slots</label>
+</div>
+<!-- Display Selected Time Gaps -->
+<div class="schedule-slots">
+  <div *ngFor="let slot of selectedSlotGaps" class="slot-div">
+    {{ slot }}
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+      
+
+   <!--------------------------------Section 6R----------------------------------------- -->
+      <div class="card form-container">
+        <form [formGroup]="productForm" (ngSubmit)="onSave()">
+        <div class="card-body">
+          <h5 class="form-title">Product Options</h5>
+         <!-- Variants Section -->
+         <div class="checkbox-container">
+          <!-- Variants Section -->
+          <div class="checkbox-section">
+            <h6 class="checkbox-heading">Variants</h6>
+            <label class="checkbox-label">
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  class="custom-checkbox"
+                  [(ngModel)]="hasVariants"
+                  (change)="toggleVariants()"
+                  formControlName="hasVariants"
+                />
+                Product Has Variants
+              </label>
+            </label>
+          </div>
+        
+          <!-- Addons Section -->
+          <div class="checkbox-section">
+            <h6 class="checkbox-heading">Extras & Addons</h6>
+            <label class="checkbox-label">
+              <input type="checkbox" class="custom-checkbox" id="hasAddons" [(ngModel)]="hasAddons" formControlName="hasAddons" (change)="toggleAddons()" />
+              Product Has Addons
+            </label>
+          </div>
+        </div>
+        </div>
+        </form>
+      </div>
+      <!--------------------------------Section 7R----------------------------------------- -->
+      <div class="card form-container" *ngIf="hasVariants">
+        <div class="card-body">
+          <h5 class="form-title">Manage Variants</h5>
+          <div class="variant-section">
+            <!-- Left Side: Checkboxes -->
+             
+            <div class="checkbox-group">
+              <h6>Variants By</h6>
+              
+              <label>
+                <input
+                  type="checkbox"
+                  [(ngModel)]="isSizeChecked"
+                  (change)="updateInputState()"
+                />
+                Size
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  [(ngModel)]="isBaseChecked"
+                  (change)="updateInputState()"
+                />
+                Base
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  [(ngModel)]="isQuantityChecked"
+                  (change)="updateInputState()"
+                />
+                Quantity
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  [(ngModel)]="isPreparationChecked"
+                  (change)="updateInputState()"
+                />
+                Preparation
+              </label>
+            
+          
+              
+                <!-- Custom Types List -->
+                <div *ngFor="let customType of customTypes" class="variant-item">
+                  <label>
+                    <input
+                      type="checkbox"
+                      [(ngModel)]="customType.checked"
+                      (change)="checkInputState()"
+                    />
+                    {{ customType.name }}
+                  </label>
+                  <span class="delete-icon" (click)="openDeleteModal(customType)">  <img src="/assets/delete.jpg" alt="" class="delete-btn">
+                  </span>
+                </div>
+                
+            
+              
+      
+              <!-- Custom Types Section -->
+              <h6>Create Custom Variant</h6>
+              <div class="custom-types">
+                <input
+    type="text"
+    placeholder="Custom Name"
+    [(ngModel)]="customTypeName"
+  />
+  <button class="add-btn" (click)="onAddCustomType()">Add</button>
+              </div>
+            </div>
+      
+            <!-- Delete Confirmation Modal -->
+            <div *ngIf="isDeleteModalOpen" class="delete-modal">
+              <div class="modal-content">
+                <h2>Delete Variant Option</h2>
+                <p>Are you sure you want to delete "{{ customTypeToDelete?.name }}" variant option?</p>
+                <div class="modal-actions">
+                  <button class="no-btn" (click)="closeDeleteModal()">No</button>
+                  <button class="yes-btn" (click)="confirmDelete()">Yes</button>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Right Side: Input Fields and Add Variant Button -->
+            <div class="input">
+              <!-- Show inputs and button dynamically -->
+              <div *ngIf="showInputAndButton" class="input-collapse-container">
+                <div *ngIf="isSizeChecked" class="input-collapse-item">
+   
+                  <input
+                    type="text"
+                    [(ngModel)]="size"
+                    placeholder="Enter Size"
+                  />
+                </div>
+                <div *ngIf="isBaseChecked" class="input-collapse-item">
+                
+                  <input
+                    type="text"
+                    [(ngModel)]="base"
+                    placeholder="Enter Base"
+                  />
+                </div>
+                <div *ngIf="isQuantityChecked" class="input-collapse-item">
+                 
+                  <input
+                    type="text"
+                    [(ngModel)]="quantity"
+                    placeholder="Enter Quantity"
+                  />
+                </div>
+                <div *ngIf="isPreparationChecked" class="input-collapse-item">
+                
+                  <input
+                    type="text"
+                    [(ngModel)]="preparation"
+                    placeholder="Enter Preparation"
+                  />
+                </div>
+              
+                <!-- Dynamic Inputs for Checked Custom Types -->
+                <div *ngFor="let customType of customTypes" class="input-collapse-item">
+                  <div *ngIf="customType.checked">
+                    <input
+                      type="text"
+                      [(ngModel)]="customType.inputValue"
+                      [placeholder]="'Enter ' + customType.name"
+                    />
+                  </div>
+                </div>
+              </div>
+              
+           <button class="add-btn" *ngIf="showInputAndButton" (click)="addVariant()">Add Variant</button>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+   <!--------------------------------Section 8R----------------------------------------- -->
+   <!-- <div class="card form-container" *ngIf="hasAddons && !hasVariants">
+    <div class="card-body">
+      <h5 class="form-title">Addons</h5>
+     Addons Section 
+<div class="category-containerr" *ngIf="addons.length > 0">
+  <div class="category-section" *ngFor="let addon of addons">
+    <h4 class="category-title"><b>Category:</b> {{ addon.category?.categoryName }}</h4>
+    <div class="addon-listt">
+      <div class="addon-itemm addon-card">
+        <img src="gre.jpg" alt="Addon Image" class="record-button" />
+        <div class="addon-details">
+          <div class="addon-info">
+            <span class="addon-category">{{ addon.category?.categoryName }}</span>
+            <div class="price-tax">
+              <span class="addon-price">INR {{ addon.price | number: '1.2-2' }}</span>
+              <span class="addon-tax">
+                + {{ addon.taxAmount | number: '1.2-2' }} Tax ({{ addon.taxRate }}%)
+              </span>
+            </div>
+          </div>
+          <span class="addon-name">{{ addon.name }}</span>
+        </div>
+        <span class="delete-icon" (click)="showDeleteAddonConfirmation(addon)">
+          <img src="delete.jpg" alt="Delete Addon" class="delete-btn" />
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+      <div class="variant-section">
+        <button class="add-btn" (click)="openNewModal()">Add</button>
+      </div>
+    </div>
+  </div> -->
+  <div class="card form-container" *ngIf="hasAddons && !hasVariants">
+  <div class="card-body">
+    <h5 class="form-title">Addons</h5>
+
+    <div class="category-containerr" *ngIf="productAddons.length > 0">
+      <div class="category-section" *ngFor="let group of productAddons">
+        <h4 class="category-title"><b>Category:</b> {{ group.categoryName }}</h4>
+
+        <div class="addon-listt" *ngFor="let addon of group.addons">
+          <div class="addon-itemm addon-card">
+            <img src="/assets/gre.jpg" alt="Addon Image" class="record-button" />
+            <div class="addon-details">
+              <div class="addon-info">
+                <span class="addon-category">{{ group.categoryName }}</span>
+                <div class="price-tax">
+                  <span class="addon-price">INR {{ addon.price | number: '1.2-2' }}</span>
+                  <span class="addon-tax">
+                    + {{ addon.taxAmount | number: '1.2-2' }} Tax ({{ addon.taxRate }}%)
+                  </span>
+                </div>
+              </div>
+              <span class="addon-name">{{ addon.name }}</span>
+            </div>
+            <span class="delete-icon" (click)="showDeleteAddonConfirmation(addon)">
+              <img src="/assets/delete.jpg" alt="Delete Addon" class="delete-btn" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="variant-section">
+      <button class="add-btn" (click)="openNewModal()">Add</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Delete Confirmation Modal -->
+<div *ngIf="isDeleteAddonConfirmationVisible" class="modal-overlay"> 
+  <div class="modal-container">
+    <div class="modal-header">
+      <h4>Delete Add On</h4>
+      <span class="cancel-icon" (click)="hideDeleteAddonConfirmation()">✕</span>
+    </div>
+    <hr class="hr mt-2 mb-3">
+    <div class="modal-body">
+      <p>Are you sure you want to delete this add-on option?</p>
+    </div>
+    <hr class="hr mt-2 mb-3">
+    <div class="modal-footer custom-footer">
+      <button class="btn cancel-btn" (click)="hideDeleteAddonConfirmation()">No</button>
+      <button class="btn confirm-delete-btn" (click)="confirmDeleteAddon()">Yes</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- New Addon Modal (Updated to match new modal logic) -->
+<div class="modal-overlay" *ngIf="showNewModal">
+  <div class="modal-container">
+    <!-- Header -->
+    <div class="modal-header">
+      <h5 class="modal-title">Add Addon</h5>
+      <span class="cancel-icon" (click)="closeNewModal()">&#x2715;</span>
+    </div>
+    <hr class="hr mt-2 mb-3" />
+
+    <form [formGroup]="newAddonForm" (ngSubmit)="onSubmitNewModal()">
+      <!-- Addon Category -->
+      <div class="form-groupp">
+        <label for="categoryName">Addon Category Name</label>
+        <select
+          formControlName="categoryName"
+          id="categoryName"
+          [ngClass]="{
+            'is-invalid': newAddonForm.get('categoryName')?.invalid && newAddonForm.get('categoryName')?.touched
+          }"
+        >
+          <option value="" disabled>Select Category</option>
+          <option *ngFor="let cat of allAddons" [value]="getCategoryId(cat.categoryName)">
+            {{ getCategoryName(cat.categoryName) }}
+          </option>
+        </select>
+        <div *ngIf="newAddonForm.get('categoryName')?.invalid && newAddonForm.get('categoryName')?.touched">
+          <p class="error-message">Category is required.</p>
+        </div>
+      </div>
+
+      <!-- Addon Search -->
+      <div class="form-groupp">
+        <label for="addon">Search Addon</label>
+        <input
+          type="text"
+          formControlName="addon"
+          placeholder="Search addons"
+          autocomplete="off"
+          (input)="onNewAddonSearch()"
+          [ngClass]="{
+            'is-invalid': newAddonForm.get('addon')?.invalid && newAddonForm.get('addon')?.touched
+          }"
+        />
+        <ul *ngIf="filteredNewAddons.length > 0" class="dropdown-list">
+          <li
+            *ngFor="let addon of filteredNewAddons"
+            (click)="selectAddon(addon, 'newAddonForm')"
+            class="dropdown-item"
+          >
+            {{ addon.name }}
+          </li>
+        </ul>
+        <div *ngIf="newAddonForm.get('addon')?.invalid && newAddonForm.get('addon')?.touched">
+          <p class="error-message">Addon name is required.</p>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="form-groupp for">
+        <label for="price">Variant Specific Price</label>
+        <input
+          type="number"
+          formControlName="price"
+          id="price"
+          placeholder="Enter price"
+          [ngClass]="{
+            'is-invalid': newAddonForm.get('price')?.invalid && newAddonForm.get('price')?.touched
+          }"
+        />
+        <div *ngIf="newAddonForm.get('price')?.invalid && newAddonForm.get('price')?.touched">
+          <p class="error-message">Price is required and must be a number.</p>
+        </div>
+        <span *ngIf="selectedNewAddonTaxRate !== null" class="tax-display">
+          +{{ selectedNewAddonTaxAmount | number: '1.2-2' }} Tax ({{ selectedNewAddonTaxRate }}%)
+        </span>
+      </div>
+
+      <hr class="hr mt-2 mb-3" />
+
+      <!-- Buttons -->
+      <div class="modal-buttons">
+        <button type="submit" class="btn btn-save">Save</button>
+        <button type="button" class="btn btn-discard" (click)="closeNewModal()">Discard</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+  
+
+  
+  
+  <!-- Modal -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal-container">
+    <!-- Header with Title and Cancel Icon -->
+    <div class="modal-header">
+      <h5 class="modal-title">Add Addon</h5>
+      <span class="cancel-icon" (click)="closeModal()">&#x2715;</span> 
+    </div>
+    <hr _ngcontent-eqf-c41="" class="hr mt-2 mb-3">
+    <form [formGroup]="addonForm" (ngSubmit)="onSubmitModal()">
+
+  <!-- Addon Category -->
+  <div class="form-groupp">
+    <label for="categoryName">Addon Category Name</label>
+   <select formControlName="categoryName" id="categoryName">
+  <option value="" disabled>Select Category</option>
+ <option *ngFor="let cat of allAddons" [value]="getCategoryId(cat.categoryName)">
+  {{ getCategoryName(cat.categoryName) }}
+</option>
+
+
+</select>
+
+
+    <div *ngIf="addonForm.get('categoryName')?.invalid && addonForm.get('categoryName')?.touched">
+      <p class="error-message">Category is required.</p>
+    </div>
+  </div>
+
+  <!-- Search Addon -->
+  <div class="form-groupp">
+  <label for="addon">Search Addon</label>
+  <input
+  type="text"
+  formControlName="addon"
+  placeholder="Search addons"
+  class="form-control"
+  autocomplete="off"
+  (input)="searchAddon($event)"
+/>
+
+
+
+  <!-- Autocomplete Suggestions -->
+  <ul *ngIf="filteredAddons && filteredAddons.length > 0" class="dropdown-list">
+  <li
+    *ngFor="let addon of filteredAddons"
+    (click)="selectAddon(addon, 'addonForm')"
+    class="dropdown-item"
+  >
+    {{ addon.name }}
+  </li>
+</ul>
+
+  <!-- Validation Error -->
+  <div *ngIf="addonForm.get('addon')?.invalid && addonForm.get('addon')?.touched">
+    <p class="error-message">Addon name is required.</p>
+  </div>
+</div>
+
+
+  <!-- Variant Specific Price -->
+  <div class="form-groupp for">
+    <label for="price">Variant Specific Price</label>
+    <input
+      type="number"
+      formControlName="price"
+      id="price"
+      placeholder="Enter price"
+    />
+    <div *ngIf="addonForm.get('price')?.invalid && addonForm.get('price')?.touched">
+      <p class="error-message">Price is required and must be a number.</p>
+    </div>
+
+    <span *ngIf="selectedAddonTaxRate !== null" class="tax-display">
+      +{{ selectedAddonTaxAmount }} Tax ({{ selectedAddonTaxRate }}%)
+    </span>
+  </div>
+
+  <hr class="hr mt-2 mb-3" />
+
+  <!-- Modal Buttons -->
+  <div class="modal-buttons">
+    <button type="submit" class="btn btn-save">Save</button>
+    <button type="button" class="btn btn-discard" (click)="closeModal()">
+      Discard
+    </button>
+  </div>
+</form>
+
+  </div>
+</div>
+
+  </div>
+<!-------------------------------- Dynamic Variant Last Section----------------------------------------- -->
+
+  <!-- Dynamic Variant Last Section -->
+  <div class="containerr" *ngIf="hasVariants">
+  <div class="card variant-card">
+    <!-- Dynamic Variant Section -->
+    <div class="variant-section" *ngFor="let variant of variants; let i = index">
+      <div class="card-body">
+        <!-- Variant List Heading -->
+        <div class="card-headerr">
+          <h6 class="form-title" *ngIf="i === 0">Variant List</h6>
+        </div>
+       <!-- Default Variant -->
+       <div class="rig">
+        <strong
+          *ngIf="i === 0"
+          class="color-theme-color-1 text-uppercase default-tag"
+          style="color: red;"
+        >
+          Default
+        </strong>
+        <strong
+          *ngIf="i > 0"
+          class="color-theme-color-1 text-uppercase remove-tag"
+          style="color: black; cursor: pointer;"
+        (click)="openVariantRemoveModal(i)"
+        >
+          Remove
+        </strong>
+      </div>
+          <!-- Confirmation Modal -->
+<div
+*ngIf="showVariantRemoveModal"
+class="confirmation-modal"
+>
+<h5 class="modal-title">Delete Variant Option</h5>
+<p class="modal-message">
+  Are you sure you want to delete this variant option?
+</p>
+<div class="modal-actions">
+  <button class="no-button" (click)="closeVariantRemoveModal()">No</button>
+  <button class="yes-button" (click)="confirmVariantRemove()">Yes</button>
+</div>
+</div>
+
+<!-- Modal Backdrop -->
+<div
+*ngIf="showVariantRemoveModal"
+class="modal-backdrop"
+></div>
+
+    
+        <!-- Variant Name Input and Dietary Preferences in Same Line -->
+        <div class="d-flex align-items-center mt-3">
+          <form (ngSubmit)="onSave()" #variantForm="ngForm" class="form-group variant-name-input mr-3">
+            <div>
+              <strong class="absolute left-0 color-theme-black">{{ i + 1 }}.</strong>
+              <label>Variant Name *</label>
+              <input
+                type="text"
+                class="form-control custom-input"
+                [(ngModel)]="variant.name"
+                #variantName="ngModel"
+                name="variantName"
+                placeholder="Enter Variant Name"
+                required
+              />
+              <div *ngIf="variantName?.invalid && variantName?.touched" class="error-message">
+                <p *ngIf="variantName?.errors?.['required']">Variant Name is required.</p>
+              </div>
+            </div>
+          </form>
+  
+          <!-- Dietary Preferences -->
+          <div class="d-flex check">
+            <div class="form-check form-check-inline">
+              <label>
+                <input
+                  type="radio"
+                  [(ngModel)]="variant.dietaryPreference"
+                  [name]="'dietaryPreference' + i"
+                  value="Veg"
+                /> Veg
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <label>
+                <input type="radio" name="productType" value="Non-veg"  [(ngModel)]="variant.dietaryPreference"
+                [name]="'dietaryPreference' + i" /> Non-Veg
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <label>
+                <input
+                  type="radio"
+                  [(ngModel)]="variant.dietaryPreference"
+                  [name]="'dietaryPreference' + i"
+                  value="Egg"
+                /> Egg
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <label>
+                <input
+                  type="radio"
+                  [(ngModel)]="variant.dietaryPreference"
+                  [name]="'dietaryPreference' + i"
+                  value="Jain"
+                /> Jain
+              </label>
+            </div>
+            <div class="form-check form-check-inline">
+              <label>
+                <input
+                  type="radio"
+                  [(ngModel)]="variant.dietaryPreference"
+                  [name]="'dietaryPreference' + i"
+                  value="None"
+                /> None
+              </label>
+            </div>
+          
+        
+          <hr _ngcontent-eqf-c41="" class="hr mt-2 mb-3">
+        </div>
+        </div>
+        <hr _ngcontent-eqf-c41="" class="hr mt-2 mb-3">
+        <div class="input-row">
+
+        
+           <!-- Size -->
+<div *ngIf="variant.properties.size !== undefined" class="input-container">
+  <label>Size *</label>
+  <input
+    type="text"
+    class="form-control custom-input"
+    [(ngModel)]="variant.properties.size"
+    placeholder="Enter Size"
+    required
+  />
+  <div *ngIf="variant.properties.size?.invalid && variant.properties.size?.touched" class="error-message">
+    <p *ngIf="variant.properties.size?.errors?.['required']">Size is required.</p>
+  </div>
+</div>
+
+<!-- Base -->
+<div *ngIf="variant.properties.base !== undefined" class="input-container">
+  <label>Base *</label>
+  <input
+    type="text"
+    class="form-control custom-input"
+    [(ngModel)]="variant.properties.base"
+    placeholder="Enter Base"
+    required
+  />
+  <div *ngIf="variant.properties.base?.invalid && variant.properties.base?.touched" class="error-message">
+    <p *ngIf="variant.properties.base?.errors?.['required']">Base is required.</p>
+  </div>
+</div>
+
+<!-- Quantity -->
+<div *ngIf="variant.properties.quantity !== undefined" class="input-container">
+  <label>Quantity *</label>
+  <input
+    type="text"
+    class="form-control custom-input"
+    [(ngModel)]="variant.properties.quantity"
+    placeholder="Enter Quantity"
+    required
+  />
+  <div *ngIf="variant.properties.quantity?.invalid && variant.properties.quantity?.touched" class="error-message">
+    <p *ngIf="variant.properties.quantity?.errors?.['required']">Quantity is required.</p>
+  </div>
+</div>
+
+<!-- Preparation -->
+<div *ngIf="variant.properties.preparation !== undefined" class="input-container">
+  <label>Preparation *</label>
+  <input
+    type="text"
+    class="form-control custom-input"
+    [(ngModel)]="variant.properties.preparation"
+    placeholder="Enter Preparation"
+    required
+  />
+  <div *ngIf="variant.properties.preparation?.invalid && variant.properties.preparation?.touched" class="error-message">
+    <p *ngIf="variant.properties.preparation?.errors?.['required']">Preparation is required.</p>
+  </div>
+</div>
+        
+       <!-- Custom Types -->
+<!-- Loop through customTypes -->
+<div *ngFor="let customType of customTypes; let i = index" class="input-container">
+  <div *ngIf=" variant.customTypes?.[customType.name] !== undefined">
+    <label>{{ customType.name }}</label>
+    <input
+      type="text"
+      class="form-control custom-input"
+      [(ngModel)]="variant.customTypes[customType.name].inputType"
+      #customTypeInputType="ngModel"
+      placeholder="Enter type"
+      required
+    />
+    <div *ngIf="customTypeInputType?.invalid && customTypeInputType?.touched" class="error-message">
+      <p *ngIf="customTypeInputType?.errors?.['required']">Input type for {{ customType.name }} is required.</p>
+    </div>
+  </div>
+</div>
+
+        
+          <!-- Permanent Fields -->
+          <div class="input-container">
+            <label>SKU *</label>
+            <input type="text" [(ngModel)]="variant.sku" placeholder="Enter Sku" />
+          </div>
+          
+          <div class="form-group variant-stock-input mr-3 input-container">
+            <label>Stock *</label>
+            <input
+              type="number"
+              class="form-control custom-input"
+              [(ngModel)]="variant.stock"
+              #variantStock="ngModel"
+              placeholder="Enter Stock"
+              required
+              min="0"
+            />
+            <div *ngIf="variantStock?.invalid && variantStock?.touched" class="error-message">
+              <p *ngIf="variantStock?.errors?.['required']">Stock is required.</p>
+              <p *ngIf="variantStock?.errors?.['min']">Stock cannot be negative.</p>
+            </div>
+          </div>
+          
+          <div class="input-container ">
+            <label>MRP:</label>
+            <input type="text" [(ngModel)]="variant.mrp" placeholder="Enter Mrp" />
+          </div>
+          <div class="form-group variant-price-input mr-3 input-container ">
+            <label>Price *</label>
+            <input
+              type="number"
+              class="form-control custom-input"
+              [(ngModel)]="variant.price"
+              #variantPrice="ngModel"
+              placeholder="Enter Price"
+              required
+              min="1"
+              [(ngModel)]="variant.price"
+               (input)="calculateValuesForVariant(variant)"
+            />
+            <div *ngIf="variantPrice?.invalid && variantPrice?.touched" class="error-message">
+              <p *ngIf="variantPrice?.errors?.['required']">Price is required.</p>
+              <p *ngIf="variantPrice?.errors?.['min']">Price must be at least 1.</p>
+            </div>
+          </div>
+           
+<!-- Calculation Section -->
+<div class="calculation-section">
+  <div class="row align-items-center">
+    <!-- Selling Price -->
+    <div class="col-auto calculation-item">
+      <span class="value"> {{ variant.price || '0.00' | number: '1.2-2' }}</span>
+      <span class="label">Selling Price</span>
+    </div>
+    <span class="col-auto calculation-symbol">+</span>
+
+    <!-- Commission -->
+    <div class="col-auto calculation-item">
+      <span class="value">{{ variant.commissionCalculated | number:'1.2-2' }}</span>
+      <span class="label">Commission (12%)</span>
+    </div>
+    <span class="col-auto calculation-symbol">+</span>
+
+    <!-- Tax -->
+    <div class="col-auto calculation-item">
+      <span class="value">{{ variant.taxCalculated | number:'1.2-2' }}</span>
+      <span class="label">Tax</span>
+    </div>
+    <span class="col-auto calculation-symbol">+</span>
+
+    <!-- Packaging Charge -->
+    <div class="col-auto calculation-item">
+      <span class="value">{{ packagingChargeCalculated | number:'1.2-2' }}</span>
+      <span class="label">Packaging Charge</span>
+    </div>
+    <span class="col-auto calculation-symbol">=</span>
+    <!-- Customer Price -->
+    <div class="col-auto calculation-item">
+      <span class="value">{{ variant.customerPrice | number:'1.2-2' }}</span>
+      <span class="label">Customer Price</span>
+    </div>
+  
+         </div>
+        <div class="variant-sectionn" *ngIf="hasAddons">
+          <button class="add-btn" (click)="openModal(variant)" id="">Add Addons</button>
+        </div>
+      </div>
+  </div>
+
+ 
+<div *ngIf="hasAddons && variant.addons?.length > 0" class="category-container">
+  <div *ngFor="let categoryBlock of variant.addons; let j = index" class="category-section">
+    <h4 class="category-title">
+      <b>Category:</b> {{ categoryBlock.categoryName || 'N/A' }}
+    </h4>
+
+    <div class="addon-list">
+      <div *ngFor="let addon of categoryBlock.addons; let k = index" class="addon-item">
+        <img src="/assets/gre.jpg" alt="Addon Image" class="record-button" />
+
+        <div class="addon-details">
+          <div class="addon-info">
+            <span>{{ categoryBlock.categoryName || 'N/A' }}</span>
+
+            <div class="price-tax">
+              <span class="addon-price">
+                {{ addon.price !== undefined ? (addon.price | number:'1.2-2') : '0.00' }}
+              </span>
+              <span class="addon-tax" *ngIf="addon.taxAmount !== undefined && addon.taxRate !== undefined">
+                +{{ addon.taxAmount | number:'1.2-2' }} Tax ({{ addon.taxRate }}%)
+              </span>
+            </div>
+          </div>
+          <span>{{ addon.name || 'Unnamed Addon' }}</span>
+        </div>
+        <span class="delete-icon" (click)="showDeleteConfirmation(variant, j, k)">
+          <img src="/assets/delete.jpg" alt="Delete Addon" class="delete-btn" />
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="hr mt-2 mb-3">
+
+
+ <!-- Delete Confirmation Modal -->
+<div *ngIf="isDeleteConfirmationVisible" class="modal-overlay"> 
+  <div class="modal-content">
+    <div class="modal-header">
+      <h4>Delete Add On</h4>
+      <span _ngcontent-ng-c3868665348="" class="cancel-icon" (click)="hideDeleteConfirmation()">✕</span>
+    </div>
+    <hr _ngcontent-eqf-c41="" class="hr mt-2 mb-3">
+    <div class="modal-body">
+      <p>Are you sure you want to delete this add-on option?</p>
+    </div>
+    <hr _ngcontent-eqf-c41="" class="hr mt-2 mb-3">
+    <div class="modal-footer custom-footer">
+      <button class="btn cancel-btn" (click)="hideDeleteConfirmation()">No</button>
+      <button class="btn confirm-delete-btn" (click)="executeAddonRemoval()">Yes</button>
+    </div>
+  </div>
+  
+</div>
+
+
+  </div>
+  
+</div>

@@ -1,0 +1,104 @@
+.admin-form-container {
+  max-width: 500px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.admin-form-container h2 {
+  margin-bottom: 20px;
+  color: #004d7a;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.permissions {
+  margin: 15px 0;
+  border: 1px solid #eee;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+}
+
+.permissions legend {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.permissions label {
+  display: inline-block;
+  margin-right: 20px;
+  font-weight: normal;
+}
+
+button {
+  width: 100%;
+  background-color: #004d7a;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #003456;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.success {
+  color: green;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+  text-align: center;
+}
+.cancel {
+  height: 20px;
+  width: 20px;
+}
+.horizontal-permissions {
+  display: flex;
+  gap: 20px; /* spacing between checkboxes */
+  flex-wrap: wrap; /* wraps if screen is small */
+}
+.horizontal-permissions label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.crt {
+  margin-top: 7px;
+}

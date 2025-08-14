@@ -1,0 +1,137 @@
+<div class="sidebar">
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/sidebar/dashboard" routerLinkActive="active-link">
+        <span class="icon">📊</span>
+        <span class="text">Dashboard</span>
+      </a>
+    </li>
+
+    <li *ngIf="canForm">
+      <a routerLink="/sidebar/form" routerLinkActive="active-link">
+        <span class="icon">📝</span>
+        <span class="text">Form Data</span>
+      </a>
+    </li>
+
+    <li *ngIf="canCatForm">
+      <a routerLink="/sidebar/cat-form" routerLinkActive="active-link">
+        <span class="icon">📂</span>
+        <span class="text">Category Form</span>
+      </a>
+    </li>
+
+    <li *ngIf="canMenu">
+      <a routerLink="/sidebar/menu" routerLinkActive="active-link">
+        <span class="icon">☰</span>
+        <span class="text">Menu-List</span>
+      </a>
+    </li>
+
+    <li *ngIf="canTax">
+      <a routerLink="/sidebar/tax-list" routerLinkActive="active-link">
+        <span class="icon">💸</span>
+        <span class="text">Tax List</span>
+      </a>
+    </li>
+
+    <li *ngIf="canAddon">
+      <a routerLink="/sidebar/addon-list" routerLinkActive="active-link">
+        <span class="icon">➕</span>
+        <span class="text">Addon List</span>
+      </a>
+    </li>
+
+    <li *ngIf="canCreateAdmin">
+      <a routerLink="/sidebar/create-admin" routerLinkActive="active-link">
+        <span class="icon">👤</span>
+        <span class="text">Create Admin</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="bottom">
+    <div class="user-info">
+      <span class="icon">👤</span>
+      <span class="text">{{ email }}</span>
+    </div>
+    <a class="logout" (click)="logout()">
+      <span class="icon">🚪</span>
+      <span class="text">Logout</span>
+    </a>
+  </div>
+</div>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- <div class="sidebar">
+  <ul class="nav-links">
+  <li>
+    <a routerLink="/sidebar/dashboard" routerLinkActive="active-link">
+      <span class="icon">📊</span>
+      <span class="text">Dashboard</span>
+    </a>
+  </li>
+
+  <li *ngIf="canAccess('formData')">
+    <a routerLink="/sidebar/form" routerLinkActive="active-link">
+      <span class="icon">📝</span>
+      <span class="text">Form Data</span>
+    </a>
+  </li>
+
+  <li *ngIf="canAccess('categoryForm')">
+    <a routerLink="/sidebar/cat-form" routerLinkActive="active-link">
+      <span class="icon">📂</span>
+      <span class="text">Category Form</span>
+    </a>
+  </li>
+
+  <li *ngIf="canAccess('menuList')">
+    <a routerLink="/sidebar/menu" routerLinkActive="active-link">
+      <span class="icon">☰</span>
+      <span class="text">Menu-List</span>
+    </a>
+  </li>
+
+  <li *ngIf="canAccess('taxList')">
+    <a routerLink="/sidebar/tax-list" routerLinkActive="active-link">
+      <span class="icon">💸</span>
+      <span class="text">Tax List</span>
+    </a>
+  </li>
+
+  <li *ngIf="canAccess('addonList')">
+    <a routerLink="/sidebar/addon-list" routerLinkActive="active-link">
+      <span class="icon">➕</span>
+      <span class="text">Addon List</span>
+    </a>
+  </li>
+
+  <li *ngIf="email === 'superadmin@example.com'">
+    <a routerLink="/sidebar/create-admin" routerLinkActive="active-link">
+      <span class="icon">👤</span>
+      <span class="text">Create Admin</span>
+    </a>
+  </li>
+</ul>
+
+
+ <div class="bottom">
+  <div class="user-info">
+    <span class="icon">👤</span>
+    <span class="text">{{ email }}</span>
+  </div>
+  <a class="logout" (click)="logout()">
+    <span class="icon">🚪</span>
+    <span class="text">Logout</span>
+  </a>
+</div>
+
+</div>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div> -->

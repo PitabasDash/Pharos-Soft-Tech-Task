@@ -1,0 +1,400 @@
+/* Container for the table */
+.table-container {
+  margin: 20px auto;
+  padding: 10px;
+  width: 113%;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-right: 5px;
+
+}
+
+/* Table title */
+.table-container h2 {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+thead {
+  background-color: #0066cc;
+  color: white;
+}
+
+thead th {
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+tbody tr {
+  border-bottom: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f3f3f3;
+}
+
+tbody td {
+  padding: 10px;
+}
+
+
+
+
+
+.table-container img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 5px; /* Adds spacing between images */
+}
+.pagination-controls {
+  margin-top: 10px;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination-controls button {
+  padding: 5px 10px;
+  cursor: pointer;
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.pagination-controls button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pagination-controls span {
+  font-size: 14px;
+}
+
+.delete-btn {
+  width: 17px !important;
+  height: 20px !important;
+  display: inline-block; /* Align them in a row */
+  margin: 0 5px; /* Add space between the buttons */
+  cursor: pointer; /* Change the cursor to a pointer for better UX */
+}
+.edit-btn {
+  width: 20px !important;
+  height: 20px !important;
+  cursor: pointer;
+}
+/*-------------------------------- Modal Section -----------------------------------------*/
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Container */
+.modal-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cancel-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #f44336;
+}
+
+/* Form Group */
+.form-groupp {
+  margin-bottom: 15px;
+}
+
+.form-groupp label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.form-groupp input,
+.form-groupp select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+
+
+/* Modal Buttons */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-save {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-discard {
+  background-color: #f44336;
+  color: #fff;
+}
+
+/* Delete Confirmation Modal */
+
+.delete-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Ensure the modal is on top */
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px; /* Set width for the modal */
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.modal-content p {
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.no-btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.yes-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+ 
+
+
+/* Modal Container */
+.confirmation-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  text-align: center;
+}
+
+/* Modal Title */
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
+  margin-bottom: 16px;
+}
+
+/* Modal Message */
+.modal-message {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Buttons Container */
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+/* "No" Button */
+.no-button {
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.no-button:hover {
+  background-color: #333; /* Slightly lighter black */
+}
+
+/* "Yes" Button */
+.yes-button {
+  background-color: red;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #f44336;
+}
+.confirm-delete-btn {
+  background-color: #007bff;
+  margin-left: 5px;
+}
+
+.yes-button:hover {
+  background-color: #cc0000; /* Slightly darker red */
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+
+
+.left-controls {
+  display: flex;
+  gap: 10px; /* Space between input and buttons */
+  margin-bottom: 15px;
+}
+
+.search-input {
+  width: 50%; /* Input takes up 70% width */
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 35px;
+}
+
+.search-btn {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #fff;
+  background-color: #007bff; /* Blue button for search */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 35px;
+}
+
+.search-btn:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+.reset-btn {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #fff;
+  background-color: #f44; /* Red button for reset */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  height: 35px;
+}
+
+.reset-btn:hover {
+  background-color: #d33; /* Darker red on hover */
+}
+
+.add-btn {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #fff;
+  background-color: #28a745; /* Green button for add new */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 320px;
+  height: 35px;
+}
+
+.add-btn:hover {
+  background-color: #218838; /* Darker green on hover */
+}

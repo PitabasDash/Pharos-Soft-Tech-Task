@@ -1,0 +1,107 @@
+<!-- Toolbar -->
+<div class="toolbar">
+  <input type="text" placeholder="Search by name" [(ngModel)]="searchTerm" />
+  <button (click)="searchAddon()">Search</button>
+  <button (click)="resetSearch()">Reset</button>
+  <button *ngIf="canAdd" (click)="openModal()" class="add">Add New</button>
+</div>
+
+<!-- Modal -->
+<div *ngIf="showModal" class="modal">
+  <div class="modal-content split-modal">
+    <h3>{{ editing ? 'Edit Addon' : 'Add Addon' }}</h3>
+    <form [formGroup]="addonForm" (ngSubmit)="saveAddon()">
+      <div class="left-side">
+        <label>Category Name</label>
+        <input type="text" formControlName="categoryName" />
+        <div *ngIf="addonForm.get('categoryName')?.touched && addonForm.get('categoryName')?.invalid" class="text-danger">
+          Category Name is required
+        </div>
+
+        <label>Description</label>
+        <input type="text" formControlName="description" />
+        <div *ngIf="addonForm.get('description')?.touched && addonForm.get('description')?.invalid" class="text-danger">
+          Description is required
+        </div>
+
+        <table *ngIf="addedAddons.length > 0">
+          <thead>
+            <tr><th>Name</th><th>Price</th><th>Tax</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of addedAddons; let i = index">
+              <td>{{ item.name }}</td>
+              <td>₹{{ item.price }}</td>
+              <td>+{{ item.tax }} Tax</td>
+              <td>
+                <button type="button" (click)="editAddedAddon(i)">✏️</button>
+                <button type="button" (click)="removeAddedAddon(i)">🗑️</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="right-side">
+        <label>Name</label>
+        <input type="text" [(ngModel)]="tempAddon.name" name="tempName" [ngModelOptions]="{ standalone: true }" />
+        <div *ngIf="tempNameInvalid" class="text-danger">Name is required</div>
+
+        <label>Price</label>
+        <input type="number" [(ngModel)]="tempAddon.price" name="tempPrice" [ngModelOptions]="{ standalone: true }" />
+        <div *ngIf="tempPriceInvalid" class="text-danger">Price must be ≥ 0</div>
+
+        <label>Tax</label>
+        <input type="number" [(ngModel)]="tempAddon.tax" name="tempTax" [ngModelOptions]="{ standalone: true }" />
+        <div *ngIf="tempTaxInvalid" class="text-danger">Tax must be ≥ 0</div>
+
+        <button type="button" class="add-btn" (click)="addAddon()">Add</button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit">{{ editing ? 'Update' : 'Save' }}</button>
+        <button type="button" (click)="closeModal()">Discard</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table -->
+<table>
+  <thead>
+    <tr>
+      <th>SL No</th>
+      <th>Category Name</th>
+      <th>Description</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Tax</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <ng-container *ngFor="let addon of paginatedAddons; let i = index">
+      <tr *ngFor="let item of addon.addons; let j = index">
+        <td *ngIf="j === 0" [attr.rowspan]="addon.addons.length">
+          {{ (currentPage - 1) * itemsPerPage + i + 1 }}
+        </td>
+        <td *ngIf="j === 0" [attr.rowspan]="addon.addons.length">{{ addon.categoryName }}</td>
+        <td *ngIf="j === 0" [attr.rowspan]="addon.addons.length">{{ addon.description }}</td>
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>+{{ item.tax }} Tax</td>
+        <td *ngIf="j === 0" [attr.rowspan]="addon.addons.length">
+          <button *ngIf="canEdit" (click)="editAddon(addon._id)">Edit</button>
+          <button *ngIf="canDelete" (click)="deleteAddon(addon._id)">Delete</button>
+        </td>
+      </tr>
+    </ng-container>
+  </tbody>
+</table>
+
+<!-- Pagination -->
+<div class="pagination">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">Prev</button>
+  <span>Page {{ currentPage }} of {{ getTotalPages() }}</span>
+  <button (click)="nextPage()" [disabled]="!hasNextPage()">Next</button>
+</div>

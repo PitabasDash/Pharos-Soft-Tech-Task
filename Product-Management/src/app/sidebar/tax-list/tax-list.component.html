@@ -1,0 +1,95 @@
+<!-- Toolbar -->
+<div class="toolbar" *ngIf="canRead">
+  <input type="text" placeholder="Search by name" [(ngModel)]="searchTerm">
+  <button (click)="searchTax()">Search</button>
+  <button (click)="resetSearch()">Reset</button>
+  <button (click)="openModal()" class="add" *ngIf="canAdd">Add New</button>
+</div>
+
+<!-- Modal -->
+<div *ngIf="showModal" class="modal">
+  <div class="modal-content">
+    <h3>{{ editing ? 'Edit Tax' : 'Add Tax' }}</h3>
+
+    <form [formGroup]="taxForm" (ngSubmit)="saveTax()">
+      <label>Tax Name</label>
+      <input type="text" class="form-control" formControlName="name"
+             [ngClass]="{ 'is-invalid': taxForm.get('name')?.invalid && taxForm.get('name')?.touched }" />
+      <div *ngIf="taxForm.get('name')?.touched && taxForm.get('name')?.invalid" class="text-danger">
+        Tax Name is required
+      </div>
+
+      <label>Description</label>
+      <input type="text" class="form-control" formControlName="description"
+             [ngClass]="{ 'is-invalid': taxForm.get('description')?.invalid && taxForm.get('description')?.touched }" />
+      <div *ngIf="taxForm.get('description')?.touched && taxForm.get('description')?.invalid" class="text-danger">
+        Description is required
+      </div>
+
+      <label>Tax Rate</label>
+      <input type="number" class="form-control" formControlName="taxRate"
+             [ngClass]="{ 'is-invalid': taxForm.get('taxRate')?.invalid && taxForm.get('taxRate')?.touched }" />
+      <div *ngIf="taxForm.get('taxRate')?.touched && taxForm.get('taxRate')?.invalid" class="text-danger">
+        <div *ngIf="taxForm.get('taxRate')?.errors?.['required']">Tax Rate is required</div>
+        <div *ngIf="taxForm.get('taxRate')?.errors?.['min']">Must be ≥ 0</div>
+      </div>
+
+      <div class="toggle-item">
+        <label class="toggle-label">Tax Status</label>
+        <label class="switch">
+          <input type="checkbox" formControlName="isActive" />
+          <span class="slider round" [ngClass]="{ 'active': taxForm.get('isActive')?.value }"></span>
+        </label>
+        <div [style.color]="taxForm.get('isActive')?.value ? 'green' : 'gray'">
+          {{ taxForm.get('isActive')?.value ? 'Active' : 'Inactive' }}
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" 
+                [disabled]="(editing && !canEdit) || (!editing && !canAdd)">
+          Save
+        </button>
+        <button type="button" (click)="closeModal()">Discard</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table -->
+<table *ngIf="canRead">
+  <thead>
+    <tr>
+      <th>SL No</th>
+      <th>Tax Name</th>
+      <th>Description</th>
+      <th>Rate</th>
+      <th>Status</th>
+      <th *ngIf="canEdit || canDelete">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let tax of paginatedTaxes; let i = index">
+      <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+      <td>{{ tax.name }}</td>
+      <td>{{ tax.description }}</td>
+      <td>{{ tax.taxRate }}%</td>
+      <td>
+        <span [ngClass]="tax.isActive ? 'active-status' : 'inactive-status'">
+          {{ tax.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </td>
+      <td *ngIf="canEdit || canDelete">
+        <button class="edit-btn" (click)="editTax(tax._id)" *ngIf="canEdit">Edit</button>
+        <button class="delete-btn" (click)="deleteTax(tax._id)" *ngIf="canDelete">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Pagination -->
+<div class="pagination" *ngIf="canRead">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">Prev</button>
+  <span>Page {{ currentPage }} of {{ getTotalPages() }}</span>
+  <button (click)="nextPage()" [disabled]="!hasNextPage()">Next</button>
+</div>
